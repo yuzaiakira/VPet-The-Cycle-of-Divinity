@@ -1,0 +1,26 @@
+Golden Boost#黄金加速:|
+Claim Golden Boost#领取黄金加速:|
+Golden Boost Settings#黄金加速设置:|
+Golden Boost reward claimed#黄金加速奖励已领取:|
+Received {0} XP and {1} money.#获得 {0} 经验和 {1} 金钱。:|
+Level {0} to {1}.#等级 {0} → {1}。:|
++{0} XP  +{1} money#+{0} 经验  +{1} 金钱:|
+The XP reward was reduced to stay under the safe level limit.#为避免超过安全等级上限，经验奖励已减少。:|
+The money reward was reduced to stay under the safe money limit.#为避免超过安全金钱上限，金钱奖励已减少。:|
+The game could not save right away. The next auto-save will include this reward.#游戏未能立即保存，下次自动保存时会包含本次奖励。:|
+Confirm Golden Boost#确认黄金加速:|
+Golden Boost changes money and XP directly. The game will permanently mark this save as modified and turn off its save verification. Type CONFIRM below to continue or close this window to cancel.#黄金加速会直接修改金钱和经验。游戏会将此存档永久标记为已修改并关闭存档校验。在下方输入 CONFIRM 继续，或关闭此窗口取消。:|
+Claim cancelled. Nothing was changed.#已取消领取，未做任何更改。:|
+Golden Boost is cooling down. Try again in {0} seconds.#黄金加速冷却中，请在 {0} 秒后重试。:|
+Today's Golden Boost limit of {0} claims has been reached.#今日黄金加速已达 {0} 次领取上限。:|
+Golden Boost settings are invalid. {0}#黄金加速设置无效。{0}:|
+Your pet is already at the safe level and money limits. No reward was given.#桌宠已达到安全等级和金钱上限，未发放奖励。:|
+The pet's values are not valid numbers. No reward was given.#桌宠数值无效，未发放奖励。:|
+A claim is already in progress.#正在领取中，请稍候。:|
+Golden Boost failed unexpectedly. Details were written to the game log.#黄金加速发生意外错误，详情已写入游戏日志。:|
+Edit the values below and close this window to save.#修改下方数值，关闭此窗口即可保存。:|
+xp and money are granted per claim. Range 0 to {0}. Suffixes k m b t are allowed.#xp 和 money 为每次领取的数量，范围 0 到 {0}，可使用 k m b t 后缀。:|
+cooldown_seconds is 0 to {0}. daily_limit 0 means unlimited.#cooldown_seconds 范围 0 到 {0}。daily_limit 为 0 表示不限次数。:|
+Claims today {0}. Total claims {1}. Total granted {2} XP and {3} money.#今日领取 {0} 次。累计领取 {1} 次。累计发放 {2} 经验和 {3} 金钱。:|
+Golden Boost settings saved.#黄金加速设置已保存。:|
+Stored Golden Boost settings could not be read. Defaults are shown.#无法读取已保存的黄金加速设置，已显示默认值。:|

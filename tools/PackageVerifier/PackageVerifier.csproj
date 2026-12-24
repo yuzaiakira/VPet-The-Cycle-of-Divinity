@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Uses the game's own MOD reader and plugin classifier to check the packaged mod. -->
+    <PackageReference Include="VPet-Simulator.Unified" Version="1.0.1" />
+    <PackageReference Include="LinePutScript" Version="1.11.9" />
+  </ItemGroup>
+
+</Project>

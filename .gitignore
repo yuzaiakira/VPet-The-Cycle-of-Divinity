@@ -1,0 +1,14 @@
+bin/
+obj/
+build/
+dist/
+.cache/
+.tools/
+.decomp/
+*.user
+.vs/
+.idea/
+
+# Upstream reference sources kept locally for research; not part of this mod
+VPet-main/
+VPet.Plugin.Demo-main/
