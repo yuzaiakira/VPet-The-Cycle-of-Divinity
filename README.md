@@ -1,6 +1,6 @@
 # VPet Golden Boost
 
-A data mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that adds the **Trader** job, the **programing learning** study, and the gift **If Only I Bought It**.
+A data mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that adds the **Trader** job, the **programing learning** study, the gift **If Only I Bought It**, and $1 refill items for stamina, hunger, mood, and thirst.
 
 - Unlocks at **level 10**.
 - Uses the **Livestreaming** animation (`Graph#worktwo`).
@@ -22,6 +22,13 @@ A data mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) tha
 - Description: *Imagine buying this in 2011. You wouldn't be working today.*
 - Turn **off** Settings → **Automatically calculate reasonable price**, then restart. Leave it on and the game raises this gift's price.
 - The first overpowered purchase asks for confirmation. Accepting it turns off save verification for that save. A $0 gift cannot grant XP while verification is on, so $1 is the cheapest price that still gives XP.
+
+**Refill items**
+- **Golden Stamina** is a Functional item and fills stamina.
+- **Golden Hunger** is a Meal and fills hunger.
+- **Golden Mood** is a Snack and fills mood.
+- **Golden Thirst** is a Drink and fills thirst.
+- Each costs **$1**. The restored amount is high enough to fill the bar, and the game clamps the stat to its maximum.
 
 This mod no longer grants XP or money from a menu. The previous claim plugin was removed. Jobs and gifts are loaded through the game's normal LPS formats.
 
@@ -92,7 +99,12 @@ mod/
   icon.png
   pet/vup.lps
   food/gift.lps
+  food/fill.lps
   image/food/If Only I Bought It.png
+  image/food/Golden Stamina.png
+  image/food/Golden Hunger.png
+  image/food/Golden Mood.png
+  image/food/Golden Thirst.png
   lang/en.lps, zh-Hans.lps, zh-Hant.lps
 tests/VPet.Plugin.GoldenBoost.Tests/
 tools/PackageVerifier/

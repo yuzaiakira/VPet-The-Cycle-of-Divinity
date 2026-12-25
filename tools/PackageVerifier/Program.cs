@@ -52,6 +52,8 @@ foreach (FileInfo lang in new DirectoryInfo(Path.Combine(modDir.FullName, "lang"
     Check(lps.Any(line => line.Name == "programing learning" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates programing learning");
     Check(lps.Any(line => line.Name == "If Only I Bought It" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates If Only I Bought It");
     Check(lps.Any(line => line.Name == "Imagine buying this in 2011. You wouldn't be working today." && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates the gift description");
+    foreach (string key in new[] { "Golden Stamina", "Golden Hunger", "Golden Mood", "Golden Thirst", "Fills stamina.", "Fills hunger.", "Fills mood.", "Fills thirst." })
+        Check(lps.Any(line => line.Name == key && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates {key}");
 }
 
 var foodFile = new FileInfo(Path.Combine(modDir.FullName, "food", "gift.lps"));
@@ -78,6 +80,34 @@ Check(giftIcon.Exists, "gift icon image/food/If Only I Bought It.png exists");
 if (giftIcon.Exists)
 {
     Check(giftIcon.Length > 0 && giftIcon.Length <= 512 * 1024, $"gift icon is present and at most 500 KB ({giftIcon.Length} bytes)");
+}
+
+var fillFile = new FileInfo(Path.Combine(modDir.FullName, "food", "fill.lps"));
+Check(fillFile.Exists, "food/fill.lps exists");
+if (fillFile.Exists)
+{
+    var fills = new LpsDocument(File.ReadAllText(fillFile.FullName)).FindAllLine("food");
+    Check(fills.Length == 4, $"fill file adds 4 refill items ({fills.Length})");
+    (string Name, string Type, string Stat, string Graph)[] expected =
+    [
+        ("Golden Stamina", "Functional", "Strength", "drink"),
+        ("Golden Hunger", "Meal", "StrengthFood", "eat"),
+        ("Golden Mood", "Snack", "Feeling", "eat"),
+        ("Golden Thirst", "Drink", "StrengthDrink", "drink"),
+    ];
+    foreach (var item in expected)
+    {
+        ILine? food = fills.FirstOrDefault(line => line.GetString("name") == item.Name);
+        Check(food is not null, $"{item.Name} exists");
+        if (food is null)
+            continue;
+        Check(string.Equals(food.GetString("type"), item.Type, StringComparison.OrdinalIgnoreCase), $"{item.Name} type is {item.Type}");
+        Check(food.GetDouble("price") == 1, $"{item.Name} price is 1 ({food.GetDouble("price")})");
+        Check(food.GetDouble(item.Stat) >= 100000, $"{item.Name} {item.Stat} fills the bar ({food.GetDouble(item.Stat)})");
+        Check(string.Equals(food.GetString("graph"), item.Graph, StringComparison.OrdinalIgnoreCase), $"{item.Name} graph is {item.Graph}");
+        var fillIcon = new FileInfo(Path.Combine(modDir.FullName, "image", "food", item.Name + ".png"));
+        Check(fillIcon.Exists && fillIcon.Length > 0 && fillIcon.Length <= 512 * 1024, $"{item.Name} icon exists and is at most 500 KB");
+    }
 }
 
 var petFile = new FileInfo(Path.Combine(modDir.FullName, "pet", "vup.lps"));

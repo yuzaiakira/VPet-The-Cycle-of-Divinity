@@ -79,6 +79,33 @@ public class ModContentTests
         Assert.Contains(lps, line => line.Name == "programing learning" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "If Only I Bought It" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Imagine buying this in 2011. You wouldn't be working today." && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "Golden Stamina" && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "Golden Hunger" && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "Golden Mood" && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "Golden Thirst" && !string.IsNullOrWhiteSpace(line.Info));
+    }
+
+    [Fact]
+    public void FillFile_AddsOneDollarItemsForStaminaHungerMoodAndThirst()
+    {
+        var lps = new LpsDocument(File.ReadAllText(Path.Combine(ModDir.FullName, "food", "fill.lps")));
+        ILine[] foods = lps.FindAllLine("food");
+        Assert.Equal(4, foods.Length);
+
+        AssertFill(foods, "Golden Stamina", "Functional", "Strength", "drink");
+        AssertFill(foods, "Golden Hunger", "Meal", "StrengthFood", "eat");
+        AssertFill(foods, "Golden Mood", "Snack", "Feeling", "eat");
+        AssertFill(foods, "Golden Thirst", "Drink", "StrengthDrink", "drink");
+    }
+
+    private static void AssertFill(ILine[] foods, string name, string type, string stat, string graph)
+    {
+        ILine food = Assert.Single(foods, item => item.GetString("name") == name);
+        Assert.Equal(type, food.GetString("type"));
+        Assert.Equal(1, food.GetDouble("price"));
+        Assert.True(food.GetDouble(stat) >= 100000);
+        Assert.Equal(graph, food.GetString("graph"));
+        Assert.True(File.Exists(Path.Combine(ModDir.FullName, "image", "food", name + ".png")));
     }
 
     [Fact]
