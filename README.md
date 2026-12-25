@@ -200,6 +200,18 @@ LICENSE
 NOTICE
 ```
 
+## Looking for Collaborators
+
+I'd love to continue expanding **The Cycle of Divinity** with new features, activities, items, and deeper storytelling.
+
+To make this possible, I'm looking for someone who can create custom character animations for VPet Simulator.
+
+If you have experience with character animation and are interested in contributing to this project, please feel free to contact me.
+
+Together, we can bring this story to life and make the mod an even more enjoyable and immersive experience for everyone.
+
+**Let's build something extraordinary together!**
+
 ## License
 
 Copyright 2026 Akira
