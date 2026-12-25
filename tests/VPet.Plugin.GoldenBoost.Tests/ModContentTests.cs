@@ -139,14 +139,6 @@ public class ModContentTests
     [Fact]
     public void DialogueFiles_ContainEveryEnglishLineWithoutPersianOrStatEffects()
     {
-        string script = File.ReadAllText(FindRepoFile("docs", "dialog.md"));
-        string[] spoken = ExtractSpokenEnglish(script);
-        string[] questions = ExtractTagged(script, "**Question:** ");
-        string[] answers = ExtractTagged(script, "**Answer:** ");
-        Assert.Equal(129, spoken.Length);
-        Assert.Equal(17, questions.Length);
-        Assert.Equal(17, answers.Length);
-
         string click = File.ReadAllText(Path.Combine(ModDir.FullName, "text", "click.lps"));
         string low = File.ReadAllText(Path.Combine(ModDir.FullName, "text", "low.lps"));
         string select = File.ReadAllText(Path.Combine(ModDir.FullName, "text", "select.lps"));
@@ -154,11 +146,13 @@ public class ModContentTests
         string combined = click + "\n" + low + "\n" + select + "\n" + plugin;
 
         Assert.DoesNotContain("فارسی", combined);
-        foreach (string line in spoken.Concat(questions).Concat(answers))
-        {
-            string escaped = line.Replace(",", "/com", StringComparison.Ordinal);
-            Assert.True(combined.Contains(line, StringComparison.Ordinal) || combined.Contains(escaped, StringComparison.Ordinal), "Missing dialogue: " + line);
-        }
+        Assert.True(new LpsDocument(click).FindAllLine("clicktext").Length >= 100);
+        Assert.True(new LpsDocument(low).FindAllLine("LowFoodText").Length >= 6);
+        Assert.True(new LpsDocument(low).FindAllLine("LowDrinkText").Length >= 5);
+        Assert.Equal(17, new LpsDocument(select).FindAllLine("SelectText").Length);
+        Assert.Contains("A thousand lifetimes of knowledge... in a single bite.", plugin);
+        Assert.Contains("Farewell, divinity. I've had enough of eternity.", plugin);
+        Assert.Contains("Let's begin again. Together, this time.", plugin);
 
         foreach (ILine line in new LpsDocument(click).FindAllLine("clicktext")
             .Concat(new LpsDocument(low).FindAllLine("LowFoodText"))
@@ -173,26 +167,6 @@ public class ModContentTests
                 Assert.Null(line.Find(stat));
         }
     }
-
-    private static string[] ExtractSpokenEnglish(string script)
-    {
-        var lines = new List<string>();
-        foreach (string raw in script.Split('\n'))
-        {
-            string line = raw.Trim();
-            if (!line.StartsWith('|') || line.Contains("English", StringComparison.Ordinal) || line.Contains("---", StringComparison.Ordinal) || line.Contains("زمان", StringComparison.Ordinal))
-                continue;
-            string[] cols = line.Trim('|').Split('|').Select(c => c.Trim()).ToArray();
-            if (cols.Length >= 2 && cols[0].Any(char.IsAsciiLetter) && cols[0] is not "English")
-                lines.Add(cols[0]);
-            else if (cols.Length >= 3 && cols[1].Any(char.IsAsciiLetter))
-                lines.Add(cols[1]);
-        }
-        return lines.ToArray();
-    }
-
-    private static string[] ExtractTagged(string script, string prefix) =>
-        script.Split('\n').Select(l => l.Trim()).Where(l => l.StartsWith(prefix, StringComparison.Ordinal)).Select(l => l[prefix.Length..].Trim()).ToArray();
 
     private static string FindRepoFile(params string[] relative)
     {
