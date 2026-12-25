@@ -53,8 +53,8 @@ foreach (FileInfo lang in new DirectoryInfo(Path.Combine(modDir.FullName, "lang"
     var lps = new LPS_D(File.ReadAllText(lang.FullName));
     Check(lps.Any(line => line.Name == "Trader" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates Trader");
     Check(lps.Any(line => line.Name == "programing learning" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates programing learning");
-    Check(lps.Any(line => line.Name == "If Only I Bought It" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates If Only I Bought It");
-    Check(lps.Any(line => line.Name == "Imagine buying this in 2011. You wouldn't be working today." && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates the gift description");
+    Check(lps.Any(line => line.Name == "Fruit of Knowledge" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates Fruit of Knowledge");
+    Check(lps.Any(line => line.Name == "A sacred fruit gifted by the Creator. A single bite grants the wisdom of a thousand lifetimes, but every blessing comes with a price." && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates the gift description");
     foreach (string key in new[] { "Infinite Energy", "Godlike Burger", "Happiness Overload", "Ocean in a Bottle", "The Last Wish", "One sip, unlimited energy. Sleep is now an optional feature.", "One bite, and hunger becomes a distant memory. Even the gods couldn't finish this burger.", "Instant happiness in a single bite. Sadness has been permanently uninstalled.", "An entire ocean in a tiny bottle. Thirst is now a thing of the past.", "You had everything, yet you lost the meaning of everything. Give up your divinity and begin again." })
         Check(lps.Any(line => line.Name == key && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates {key}");
 }
@@ -64,22 +64,22 @@ Check(foodFile.Exists, "food/gift.lps exists");
 if (foodFile.Exists)
 {
     var foods = new LpsDocument(File.ReadAllText(foodFile.FullName));
-    ILine? gift = foods.FindAllLine("food").FirstOrDefault(item => item.GetString("name") == "If Only I Bought It");
-    Check(gift is not null, "gift If Only I Bought It exists");
+    ILine? gift = foods.FindAllLine("food").FirstOrDefault(item => item.GetString("name") == "Fruit of Knowledge");
+    Check(gift is not null, "gift Fruit of Knowledge exists");
     if (gift is not null)
     {
-        Check(string.Equals(gift.GetString("type"), "Gift", StringComparison.OrdinalIgnoreCase), "If Only I Bought It is a Gift");
-        Check(gift.GetDouble("price") == 1, $"If Only I Bought It price is 1 ({gift.GetDouble("price")})");
-        Check(gift.GetInt("Exp") == 1000000000, $"If Only I Bought It Exp is 1000000000 ({gift.GetInt("Exp")})");
-        Check(gift.GetString("desc") == "Imagine buying this in 2011. You wouldn't be working today.", "gift description matches the requested text");
+        Check(string.Equals(gift.GetString("type"), "Gift", StringComparison.OrdinalIgnoreCase), "Fruit of Knowledge is a Gift");
+        Check(gift.GetDouble("price") == 1, $"Fruit of Knowledge price is 1 ({gift.GetDouble("price")})");
+        Check(gift.GetInt("Exp") == 1000000000, $"Fruit of Knowledge Exp is 1000000000 ({gift.GetInt("Exp")})");
+        Check(gift.GetString("desc") == "A sacred fruit gifted by the Creator. A single bite grants the wisdom of a thousand lifetimes, but every blessing comes with a price.", "gift description matches the requested text");
         Check(string.Equals(gift.GetString("graph"), "gift", StringComparison.OrdinalIgnoreCase), "gift animation graph is gift");
         Check(gift.GetDouble("Strength") > 0 && gift.GetDouble("StrengthFood") > 0 && gift.GetDouble("StrengthDrink") > 0 && gift.GetDouble("Feeling") > 0 && gift.GetDouble("Health") > 0 && gift.GetDouble("Likability") > 0,
             "gift adds positive strength, hunger, thirst, mood, health, and likability");
     }
 }
 
-var giftIcon = new FileInfo(Path.Combine(modDir.FullName, "image", "food", "If Only I Bought It.png"));
-Check(giftIcon.Exists, "gift icon image/food/If Only I Bought It.png exists");
+var giftIcon = new FileInfo(Path.Combine(modDir.FullName, "image", "food", "Fruit of Knowledge.png"));
+Check(giftIcon.Exists, "gift icon image/food/Fruit of Knowledge.png exists");
 if (giftIcon.Exists)
 {
     Check(giftIcon.Length > 0 && giftIcon.Length <= 512 * 1024, $"gift icon is present and at most 500 KB ({giftIcon.Length} bytes)");

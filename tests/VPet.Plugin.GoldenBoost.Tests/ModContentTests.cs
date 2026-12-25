@@ -77,8 +77,8 @@ public class ModContentTests
         var lps = new LPS_D(File.ReadAllText(Path.Combine(ModDir.FullName, "lang", culture + ".lps")));
         Assert.Contains(lps, line => line.Name == "Trader" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "programing learning" && !string.IsNullOrWhiteSpace(line.Info));
-        Assert.Contains(lps, line => line.Name == "If Only I Bought It" && !string.IsNullOrWhiteSpace(line.Info));
-        Assert.Contains(lps, line => line.Name == "Imagine buying this in 2011. You wouldn't be working today." && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "Fruit of Knowledge" && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "A sacred fruit gifted by the Creator. A single bite grants the wisdom of a thousand lifetimes, but every blessing comes with a price." && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Infinite Energy" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "One sip, unlimited energy. Sleep is now an optional feature." && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Godlike Burger" && !string.IsNullOrWhiteSpace(line.Info));
@@ -134,16 +134,16 @@ public class ModContentTests
     }
 
     [Fact]
-    public void GiftFile_AddsIfOnlyIBoughtItAsAOneDollarXpGift()
+    public void GiftFile_AddsFruitOfKnowledgeAsAOneDollarXpGift()
     {
         var lps = new LpsDocument(File.ReadAllText(Path.Combine(ModDir.FullName, "food", "gift.lps")));
-        ILine gift = Assert.Single(lps.FindAllLine("food"), item => item.GetString("name") == "If Only I Bought It");
+        ILine gift = Assert.Single(lps.FindAllLine("food"), item => item.GetString("name") == "Fruit of Knowledge");
 
         Assert.Equal("Gift", gift.GetString("type"));
         Assert.Equal(1, gift.GetDouble("price"));
         Assert.Equal(1000000000, gift.GetInt("Exp"));
         Assert.Equal("gift", gift.GetString("graph"));
-        Assert.Equal("Imagine buying this in 2011. You wouldn't be working today.", gift.GetString("desc"));
+        Assert.Equal("A sacred fruit gifted by the Creator. A single bite grants the wisdom of a thousand lifetimes, but every blessing comes with a price.", gift.GetString("desc"));
         Assert.True(gift.GetDouble("Strength") > 0);
         Assert.True(gift.GetDouble("StrengthFood") > 0);
         Assert.True(gift.GetDouble("StrengthDrink") > 0);
@@ -151,7 +151,7 @@ public class ModContentTests
         Assert.True(gift.GetDouble("Health") > 0);
         Assert.True(gift.GetDouble("Likability") > 0);
 
-        string icon = Path.Combine(ModDir.FullName, "image", "food", "If Only I Bought It.png");
+        string icon = Path.Combine(ModDir.FullName, "image", "food", "Fruit of Knowledge.png");
         Assert.True(File.Exists(icon));
     }
 

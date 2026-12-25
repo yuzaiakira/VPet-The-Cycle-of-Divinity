@@ -1,6 +1,6 @@
 # VPet Golden Boost
 
-A mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that adds the **Trader** job, the **programing learning** study, the gift **If Only I Bought It**, $1 refill items, and **The Last Wish**, which returns the pet to level 1.
+A mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that adds the **Trader** job, the **programing learning** study, the gift **Fruit of Knowledge**, $1 refill items, and **The Last Wish**, which returns the pet to level 1.
 
 - Unlocks at **level 10**.
 - Uses the **Livestreaming** animation (`Graph#worktwo`).
@@ -15,11 +15,11 @@ A mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that add
 - `MoneyBase` is **252**, the highest Study XP rate the game allows at level 10 with finish bonus 0.
 - Hunger cost is **10.9**, the lowest cost that keeps that XP cap. Thirst and mood costs are 0.
 
-**If Only I Bought It**
+**Fruit of Knowledge**
 - Gift in the shop's Gift category, price **$1**.
 - `Exp` is **1000000000**.
 - Also restores strength, hunger, thirst, mood, health, and likability.
-- Description: *Imagine buying this in 2011. You wouldn't be working today.*
+- Description: *A sacred fruit gifted by the Creator. A single bite grants the wisdom of a thousand lifetimes, but every blessing comes with a price.*
 - Turn **off** Settings → **Automatically calculate reasonable price**, then restart. Leave it on and the game raises this gift's price.
 - The first overpowered purchase asks for confirmation. Accepting it turns off save verification for that save. A $0 gift cannot grant XP while verification is on, so $1 is the cheapest price that still gives XP.
 
@@ -68,7 +68,7 @@ The Last Wish needs the code plugin. When VPet asks, enable the code plugin for 
 
 Open the work menu and choose **Trader**, or the study menu and choose **programing learning**. The pet must be at least level 10. Trader plays the Livestreaming animation. programing learning plays the Bug fixing animation.
 
-Buy **If Only I Bought It** from the Gift tab. It costs $1. Turn off automatic price calculation first, otherwise the shop price is rewritten.
+Buy **Fruit of Knowledge** from the Gift tab. It costs $1. Turn off automatic price calculation first, otherwise the shop price is rewritten.
 
 Buy **The Last Wish** from the Drug tab and use it. Description: *You had everything, yet you lost the meaning of everything. Give up your divinity and begin again.* The pet returns to level 1, level prestige is cleared, and XP returns to 0. This works from any level. The item is a Drug so automatic buying will not use it. The game must be allowed to load the Golden Boost code plugin, otherwise the item is consumed and the level stays unchanged.
 
@@ -84,7 +84,7 @@ Trader uses `MoneyBase#22.9` and a hunger cost high enough that `FixOverLoad()` 
 
 For Study, the same formula is multiplied by 10. At level 10 with finish bonus 0, the Study cap is **252**. programing learning uses that value. Both activities stay inside the game's overload check.
 
-With automatic price calculation enabled, a $1 gift is rewritten when its recommended price is too high. `If Only I Bought It` is intentionally above that limit. Disable automatic calculation so the $1 price and the full XP stay in place.
+With automatic price calculation enabled, a $1 gift is rewritten when its recommended price is too high. `Fruit of Knowledge` is intentionally above that limit. Disable automatic calculation so the $1 price and the full XP stay in place.
 
 ## Uninstalling
 
@@ -103,7 +103,7 @@ mod/
   food/gift.lps
   food/fill.lps
   food/reset.lps
-  image/food/If Only I Bought It.png
+  image/food/Fruit of Knowledge.png
   image/food/The Last Wish.png
   image/food/Infinite Energy.png
   image/food/Godlike Burger.png
