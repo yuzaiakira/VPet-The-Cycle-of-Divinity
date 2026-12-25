@@ -4,11 +4,52 @@ using VPet_Simulator.Unified.Interface;
 namespace VPet.Plugin.GoldenBoost;
 
 /// <summary>
-/// Watches item use and, after confirmation, returns the pet to level 1.
+/// Watches item use, speaks a matching line, and returns the pet to level 1 after The Last Wish.
 /// </summary>
 public sealed class FreshStartPlugin : UnifiedPlugin
 {
     public const string ItemName = "The Last Wish";
+
+    internal static readonly IReadOnlyDictionary<string, string[]> ItemSpeech = new Dictionary<string, string[]>(StringComparer.Ordinal)
+    {
+        ["Fruit of Knowledge"] =
+        [
+            "A thousand lifetimes of knowledge... in a single bite.",
+            "So this is the gift of the gods. Magnificent.",
+            "I wonder if the gods realize what they've just unleashed.",
+        ],
+        ["Infinite Energy"] =
+        [
+            "Much better. Now, back to shaping reality.",
+            "Sleep is once again beneath me.",
+            "Ah, the power to endure another eternity.",
+        ],
+        ["Godlike Burger"] =
+        [
+            "Finally, a meal worthy of my existence.",
+            "Even the gods would envy this burger.",
+            "You've done well, mortal.",
+        ],
+        ["Happiness Overload"] =
+        [
+            "Hmph... I suppose happiness can be purchased after all.",
+            "I'm smiling because of the chocolate, not because of you!",
+            "A little happiness makes eternity more bearable.",
+        ],
+        ["Ocean in a Bottle"] =
+        [
+            "An entire ocean. Just enough for a goddess.",
+            "Refreshing. You may live another day.",
+            "Perhaps I'll require two oceans next time.",
+        ],
+        [ItemName] =
+        [
+            "Farewell, divinity. I've had enough of eternity.",
+            "Thank you for staying with me, even when I became unbearable.",
+            "I don't wish to be worshipped anymore. I simply wish to live.",
+            "Let's begin again. Together, this time.",
+        ],
+    };
 
     private object? mainWindow;
     private Delegate? takeItemHandler;
@@ -66,10 +107,28 @@ public sealed class FreshStartPlugin : UnifiedPlugin
     private void OnTakeItem<TFood>(TFood food)
     {
         string? name = food?.GetType().GetProperty("Name")?.GetValue(food) as string;
-        if (!string.Equals(name, ItemName, StringComparison.Ordinal))
+        if (string.IsNullOrEmpty(name) || !ItemSpeech.ContainsKey(name))
             return;
 
-        Host.RunOnUI(ResetNow);
+        Host.RunOnUI(() => SpeakForItem(name));
+        if (string.Equals(name, ItemName, StringComparison.Ordinal))
+            Host.RunOnUI(ResetNow);
+    }
+
+    private void SpeakForItem(string itemName)
+    {
+        if (!ItemSpeech.TryGetValue(itemName, out string[]? lines) || lines.Length == 0)
+            return;
+
+        string line = lines[Random.Shared.Next(lines.Length)];
+        try
+        {
+            Host.Pet?.SayRnd(line, false, string.Empty);
+        }
+        catch (Exception ex)
+        {
+            Host.Log("Item dialogue failed: " + ex);
+        }
     }
 
     private void ResetNow()

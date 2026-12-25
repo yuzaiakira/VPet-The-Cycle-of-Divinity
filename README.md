@@ -1,6 +1,6 @@
 # The Cycle of Divinity
 
-A mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that adds the **Architect of Worlds** job, the gift **Fruit of Knowledge**, $1 refill items, and **The Last Wish**, which returns the pet to level 1.
+A mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that adds the **Architect of Worlds** job, the gift **Fruit of Knowledge**, $1 refill items, character dialogue, and **The Last Wish**, which returns the pet to level 1.
 
 ## The Cycle of Divinity
 
@@ -114,13 +114,19 @@ This mod is intended for players who want to experience a different side of VPet
 
 This mod no longer grants XP or money from a menu. The previous claim plugin was removed. Jobs and gifts are loaded through the game's normal LPS formats.
 
+**Character dialogue**
+- English click, work, study, sleep, mood, affection, hunger, thirst, time-of-day, and chat lines from the Cycle of Divinity script.
+- Goddess lines appear from level 900 and stop after The Last Wish returns the pet to level 1.
+- Using Fruit of Knowledge, the refill items, or The Last Wish makes the pet speak a matching line. The code plugin must be allowed for those item lines.
+- Dialogue does not change stats.
+
 ## Compatibility
 
 | | |
 |---|---|
 | Built and verified against | VPet-Simulator **1.10.85** (`gamever#11085`) |
-| Mod type | Data plus a Unified code plugin for the level reset |
-| Hosts | Linux multi-platform build and the Windows host both load pet work lines from `pet/*.lps` and gifts from `food/*.lps` |
+| Mod type | Data plus a Unified code plugin for the level reset and item dialogue |
+| Hosts | Linux multi-platform build and the Windows host both load pet work lines from `pet/*.lps`, gifts from `food/*.lps`, and dialogue from `text/*.lps` |
 
 ## Building
 
@@ -183,6 +189,9 @@ mod/
   food/gift.lps
   food/fill.lps
   food/reset.lps
+  text/click.lps
+  text/low.lps
+  text/select.lps
   image/food/Fruit of Knowledge.png
   image/food/The Last Wish.png
   image/food/Infinite Energy.png
@@ -196,6 +205,8 @@ tests/VPet.Plugin.GoldenBoost.Tests/
 tools/PackageVerifier/
 tools/make_icon.py
 docs/important-notice.png
+docs/dialog.md
+docs/dialogue-implementation.md
 LICENSE
 NOTICE
 ```

@@ -40,7 +40,7 @@ Check(File.ReadAllText(Path.Combine(modDir.FullName, "info.lps")).Contains("Gold
 Check(metadata.GameVer > 0, $"gamever is set ({metadata.GameVer})");
 if (gameVersion is int installed)
     Check(metadata.GameVer / 1000 == installed / 1000 && metadata.GameVer <= installed, $"gamever {metadata.GameVer} matches installed game {installed}");
-Check(metadata.ContentTags.SetEquals(["food", "image", "lang", "pet", "plugin"]), "content folders are food/, image/, lang/, pet/, and plugin/ (" + string.Join(",", metadata.ContentTags) + ")");
+Check(metadata.ContentTags.SetEquals(["food", "image", "lang", "pet", "plugin", "text"]), "content folders are food/, image/, lang/, pet/, plugin/, and text/ (" + string.Join(",", metadata.ContentTags) + ")");
 var pluginDll = Path.Combine(modDir.FullName, "plugin", "VPet.Plugin.GoldenBoost.dll");
 Check(File.Exists(pluginDll), "plugin/VPet.Plugin.GoldenBoost.dll exists");
 if (File.Exists(pluginDll))
@@ -128,6 +128,28 @@ if (resetFile.Exists)
 }
 var resetIcon = new FileInfo(Path.Combine(modDir.FullName, "image", "food", "The Last Wish.png"));
 Check(resetIcon.Exists && resetIcon.Length > 0, "The Last Wish icon exists");
+
+var textDir = new DirectoryInfo(Path.Combine(modDir.FullName, "text"));
+Check(textDir.Exists, "text/ dialogue folder exists");
+if (textDir.Exists)
+{
+    string clickPath = Path.Combine(textDir.FullName, "click.lps");
+    string lowPath = Path.Combine(textDir.FullName, "low.lps");
+    string selectPath = Path.Combine(textDir.FullName, "select.lps");
+    Check(File.Exists(clickPath) && File.Exists(lowPath) && File.Exists(selectPath), "text/click.lps, low.lps, and select.lps exist");
+    if (File.Exists(clickPath))
+    {
+        var click = new LpsDocument(File.ReadAllText(clickPath));
+        Check(click.FindAllLine("clicktext").Length > 0, "click.lps contains clicktext lines");
+        Check(click.FindAllLine("clicktext").All(line => (line.GetString("tag") ?? "").Contains("vup")), "clicktext lines target the default pet");
+        Check(click.FindAllLine("clicktext").All(line => line.Find("Exp") is null && line.Find("Money") is null && line.Find("Likability") is null), "clicktext lines have no numeric effects");
+    }
+    if (File.Exists(selectPath))
+    {
+        var select = new LpsDocument(File.ReadAllText(selectPath));
+        Check(select.FindAllLine("SelectText").Length == 17, $"select.lps contains 17 questions ({select.FindAllLine("SelectText").Length})");
+    }
+}
 
 var petFile = new FileInfo(Path.Combine(modDir.FullName, "pet", "vup.lps"));
 Check(petFile.Exists, "pet/vup.lps exists");

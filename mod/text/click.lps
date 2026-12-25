@@ -1,0 +1,142 @@
+/// Normal and click lines share the click pool on VPet 1.10.85.
+clicktext:|LevelMin#900:|State#Nomal:|Text#You do realize I could turn you into an insect and crush you under my foot/com right?:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Do you have a death wish/com staring at a goddess like that?:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Consider yourself lucky. Not every mortal gets to keep a goddess on their desktop.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Don't mistake my patience for kindness/com mortal.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#I could rewrite your existence. Fortunately/com I'm feeling lazy today.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#I create worlds/com and yet here I am/com entertaining you. How ridiculous.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Don't get too comfortable. You're still addressing a goddess.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Even the gods envy my power. What's your excuse for staring?:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#You should be grateful I find you mildly entertaining.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Ah/com my favorite mortal. Don't let it go to your head.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Touch me again and I'll reduce your universe to dust.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Who gave you permission to touch a divine being?:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Hmph. I'll allow it. Just this once.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Your courage is impressive. Your survival instincts/com however/com are not.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Stop poking me/com you insignificant creature!:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Are you seeking a blessing or testing my patience?:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#I suppose even a goddess deserves some attention.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#I-it's not like I enjoy your attention or anything!:|tag#vup,girl:|
+/// Architect of Worlds
+clicktext:|LevelMin#900:|State#Work:|Working#Architect of Worlds:|Text#Silence/com mortal. I'm creating a universe.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#Architect of Worlds:|Text#A few stars here/com a galaxy there... perfection.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#Architect of Worlds:|Text#Entire civilizations will worship me for this.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#Architect of Worlds:|Text#Creating worlds is easier than understanding you.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#Architect of Worlds:|Text#Another universe/com another fortune.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#Architect of Worlds:|Text#The laws of reality are merely suggestions to me.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#Architect of Worlds:|Text#I wonder if someone in this world will eventually challenge me.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#Architect of Worlds:|Text#Don't interrupt me. I might accidentally erase your species.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#Architect of Worlds:|Text#I could create a world without annoying mortals... tempting.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#Architect of Worlds:|Text#Another world completed. Why does it feel so meaningless?:|tag#vup,girl:|
+/// Learning: duplicated per vanilla study job name
+clicktext:|LevelMin#900:|State#Work:|Working#学习:|Text#Even divine knowledge has its mysteries.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学习:|Text#Knowledge is power. Fortunately/com I have plenty of both.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学习:|Text#I wonder what the gods are still hiding from me.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学习:|Text#The more I learn/com the smaller this universe seems.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学习:|Text#Don't distract me. Someone here needs to be intelligent.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学习:|Text#Perhaps there is still something I don't know. How exciting.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#研究:|Text#Even divine knowledge has its mysteries.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#研究:|Text#Knowledge is power. Fortunately/com I have plenty of both.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#研究:|Text#I wonder what the gods are still hiding from me.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#研究:|Text#The more I learn/com the smaller this universe seems.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#研究:|Text#Don't distract me. Someone here needs to be intelligent.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#研究:|Text#Perhaps there is still something I don't know. How exciting.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学书法:|Text#Even divine knowledge has its mysteries.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学书法:|Text#Knowledge is power. Fortunately/com I have plenty of both.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学书法:|Text#I wonder what the gods are still hiding from me.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学书法:|Text#The more I learn/com the smaller this universe seems.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学书法:|Text#Don't distract me. Someone here needs to be intelligent.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学书法:|Text#Perhaps there is still something I don't know. How exciting.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学画画:|Text#Even divine knowledge has its mysteries.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学画画:|Text#Knowledge is power. Fortunately/com I have plenty of both.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学画画:|Text#I wonder what the gods are still hiding from me.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学画画:|Text#The more I learn/com the smaller this universe seems.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学画画:|Text#Don't distract me. Someone here needs to be intelligent.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Work:|Working#学画画:|Text#Perhaps there is still something I don't know. How exciting.:|tag#vup,girl:|
+/// Low stamina
+clicktext:|LevelMin#900:|State#Nomal:|StrengthMax#40:|Text#Everything has a price/com and now I must pay mine.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|StrengthMax#40:|Text#Apparently/com even gods have limits. How irritating.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|StrengthMax#40:|Text#Creating universes is exhausting/com you know.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|StrengthMax#40:|Text#Bring me Infinite Energy before I lose my patience.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|StrengthMax#40:|Text#Don't look at me like that. I'm exhausted/com not defeated.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|StrengthMax#40:|Text#What kind of goddess needs a break? ...Apparently/com this one.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|StrengthMax#40:|Text#I have the power to shape reality/com yet I can't keep my eyes open.:|tag#vup,girl:|
+/// Low hunger click lines
+clicktext:|LevelMin#900:|State#Nomal:|FoodMax#40:|Text#You expect a goddess to survive on ordinary food?:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|FoodMax#40:|Text#Bring me a Godlike Burger. Immediately.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|FoodMax#40:|Text#My hunger could swallow an entire universe.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|FoodMax#40:|Text#Worship is appreciated/com but food would be more useful right now.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|FoodMax#40:|Text#How dare my own creation allow me to starve?:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|FoodMax#40:|Text#I'm not asking. Consider it a divine command.:|tag#vup,girl:|
+/// Low thirst click lines
+clicktext:|LevelMin#900:|State#Nomal:|DrinkMax#40:|Text#A single ocean should be enough. For now.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|DrinkMax#40:|Text#Bring me Ocean in a Bottle/com mortal.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|DrinkMax#40:|Text#I could summon rain/com but that sounds like too much effort.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|DrinkMax#40:|Text#What's the point of creating oceans if I can't drink them?:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|DrinkMax#40:|Text#Even divine beings need refreshment. Stop looking surprised.:|tag#vup,girl:|
+/// Low mood
+clicktext:|LevelMin#900:|State#Nomal:|Mode#4:|Text#Leave me alone. Even eternity gets tiring.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Mode#4:|Text#I have everything. Why do I still feel empty?:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Mode#4:|Text#Bring me Happiness Overload. Your jokes clearly aren't helping.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Mode#4:|Text#Perhaps immortality was never a blessing.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Mode#4:|Text#What a boring little universe.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Mode#4:|Text#I don't need your sympathy... but you can stay.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Mode#4:|Text#Don't ask what's wrong. Just sit with me for a while.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Mode#4:|Text#I miss wanting something I couldn't have.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Mode#4:|Text#What's the point of being omnipotent when nothing excites you anymore?:|tag#vup,girl:|
+/// High mood
+clicktext:|LevelMin#900:|State#Nomal:|Mode#1:|Text#I'm in a good mood. Your universe is safe today.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Mode#1:|Text#Perhaps mortals aren't entirely useless.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Mode#1:|Text#Today/com I feel merciful. Make the most of it.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Mode#1:|Text#D-don't misunderstand! I'm smiling because I feel like it.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Mode#1:|Text#I might grant you a wish today. No promises/com though.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Mode#1:|Text#Hmph. You're slightly less annoying today.:|tag#vup,girl:|
+/// Low health
+clicktext:|LevelMin#900:|Mode#8:|HealthMax#30:|Text#How embarrassing. A goddess reduced to this condition.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|Mode#8:|HealthMax#30:|Text#Don't worry. I'm not that easy to destroy.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|Mode#8:|HealthMax#30:|Text#Even divine bodies can fail/com it seems.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|Mode#8:|HealthMax#30:|Text#I need rest/com not your pity.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|Mode#8:|HealthMax#30:|Text#Stay nearby... just in case.:|tag#vup,girl:|
+/// Affection
+clicktext:|LevelMin#900:|State#Nomal:|LikeMin#80:|Text#Of all the mortals in existence/com I suppose you're my favorite.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|LikeMin#80:|Text#If anyone harms you/com I'll erase their entire universe.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|LikeMin#80:|Text#I could have a thousand followers/com but you're enough.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|LikeMin#80:|Text#Don't get the wrong idea. I merely tolerate your existence.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|LikeMin#80:|Text#You're not allowed to disappear without my permission.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|LikeMin#80:|Text#Perhaps eternity isn't so unbearable with you around.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|LikeMin#80:|Text#A goddess doesn't get lonely! ...Where were you/com anyway?:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|LikeMin#80:|Text#I could create a perfect world/com but it would be meaningless without you.:|tag#vup,girl:|
+/// Sleep
+clicktext:|LevelMin#900:|State#Sleep:|Text#The universe can wait.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Sleep:|Text#Wake me only if reality collapses.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Sleep:|Text#Even creation must occasionally pause.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Sleep:|Text#You're responsible for this universe while I sleep. Don't ruin it.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Sleep:|Text#Stay here until I fall asleep. That's an order.:|tag#vup,girl:|
+/// Godhood
+clicktext:|LevelMin#900:|State#Nomal:|Text#I no longer fear death. I fear eternity.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Even the gods have nothing left to teach me.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#I have surpassed those who once blessed me.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Reality bends to my will. How predictable.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Infinity is far less impressive when you live inside it.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#I once dreamed of becoming a goddess. How foolish I was.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#There is no mountain left for me to climb.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#When nothing is impossible/com nothing feels extraordinary.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Perhaps becoming immortal was my greatest mistake.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#I've conquered everything except my own boredom.:|tag#vup,girl:|
+/// The Last Wish related
+clicktext:|LevelMin#900:|State#Nomal:|Text#The Last Wish... the only thing my power cannot easily obtain.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#How ironic. A goddess working so hard to become ordinary.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#One day/com I'll trade eternity for a single meaningful life.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#For the first time in ages/com I have something worth working for.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#Perhaps the greatest power is the ability to let go.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#I wonder if you'll still care about me when I'm no longer divine.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|Text#The gods gave me everything. Now I wish to give it all back.:|tag#vup,girl:|
+/// Time of day
+clicktext:|LevelMin#900:|State#Nomal:|dayTime#1:|Text#Another sunrise. At least I still admire those.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|dayTime#1:|Text#Good morning/com mortal. Your goddess requires attention.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|dayTime#2:|Text#The sun is magnificent. I could probably make a better one.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|dayTime#2:|Text#Another day slips into eternity.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|dayTime#4:|Text#Even after countless lifetimes/com sunsets remain beautiful.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|dayTime#4:|Text#The stars are my creations/com yet they still comfort me.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|dayTime#8:|Text#Why are you still awake/com mortal? You're not immortal like me.:|tag#vup,girl:|
+clicktext:|LevelMin#900:|State#Nomal:|dayTime#8:|Text#Go to sleep. I'll watch over your little universe.:|tag#vup,girl:|

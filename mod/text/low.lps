@@ -1,0 +1,24 @@
+/// Low hunger auto speech
+LowFoodText:|Mode#H:|Strength#S:|Like#N:|Text#You expect a goddess to survive on ordinary food?:|tag#vup,girl:|
+LowFoodText:|Mode#L:|Strength#S:|Like#N:|Text#You expect a goddess to survive on ordinary food?:|tag#vup,girl:|
+LowFoodText:|Mode#H:|Strength#S:|Like#N:|Text#Bring me a Godlike Burger. Immediately.:|tag#vup,girl:|
+LowFoodText:|Mode#L:|Strength#S:|Like#N:|Text#Bring me a Godlike Burger. Immediately.:|tag#vup,girl:|
+LowFoodText:|Mode#H:|Strength#S:|Like#N:|Text#My hunger could swallow an entire universe.:|tag#vup,girl:|
+LowFoodText:|Mode#L:|Strength#S:|Like#N:|Text#My hunger could swallow an entire universe.:|tag#vup,girl:|
+LowFoodText:|Mode#H:|Strength#S:|Like#N:|Text#Worship is appreciated/com but food would be more useful right now.:|tag#vup,girl:|
+LowFoodText:|Mode#L:|Strength#S:|Like#N:|Text#Worship is appreciated/com but food would be more useful right now.:|tag#vup,girl:|
+LowFoodText:|Mode#H:|Strength#S:|Like#N:|Text#How dare my own creation allow me to starve?:|tag#vup,girl:|
+LowFoodText:|Mode#L:|Strength#S:|Like#N:|Text#How dare my own creation allow me to starve?:|tag#vup,girl:|
+LowFoodText:|Mode#H:|Strength#S:|Like#N:|Text#I'm not asking. Consider it a divine command.:|tag#vup,girl:|
+LowFoodText:|Mode#L:|Strength#S:|Like#N:|Text#I'm not asking. Consider it a divine command.:|tag#vup,girl:|
+/// Low thirst auto speech
+LowDrinkText:|Mode#H:|Strength#S:|Like#N:|Text#A single ocean should be enough. For now.:|tag#vup,girl:|
+LowDrinkText:|Mode#L:|Strength#S:|Like#N:|Text#A single ocean should be enough. For now.:|tag#vup,girl:|
+LowDrinkText:|Mode#H:|Strength#S:|Like#N:|Text#Bring me Ocean in a Bottle/com mortal.:|tag#vup,girl:|
+LowDrinkText:|Mode#L:|Strength#S:|Like#N:|Text#Bring me Ocean in a Bottle/com mortal.:|tag#vup,girl:|
+LowDrinkText:|Mode#H:|Strength#S:|Like#N:|Text#I could summon rain/com but that sounds like too much effort.:|tag#vup,girl:|
+LowDrinkText:|Mode#L:|Strength#S:|Like#N:|Text#I could summon rain/com but that sounds like too much effort.:|tag#vup,girl:|
+LowDrinkText:|Mode#H:|Strength#S:|Like#N:|Text#What's the point of creating oceans if I can't drink them?:|tag#vup,girl:|
+LowDrinkText:|Mode#L:|Strength#S:|Like#N:|Text#What's the point of creating oceans if I can't drink them?:|tag#vup,girl:|
+LowDrinkText:|Mode#H:|Strength#S:|Like#N:|Text#Even divine beings need refreshment. Stop looking surprised.:|tag#vup,girl:|
+LowDrinkText:|Mode#L:|Strength#S:|Like#N:|Text#Even divine beings need refreshment. Stop looking surprised.:|tag#vup,girl:|

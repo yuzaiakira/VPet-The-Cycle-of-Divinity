@@ -73,11 +73,12 @@ dotnet build "$PLUGIN" -c "$CONFIG" --nologo -v quiet
 echo "==> Assembling $DIST/$MOD_FOLDER"
 STAGE="$DIST/$MOD_FOLDER"
 rm -rf "$DIST"
-mkdir -p "$STAGE/lang" "$STAGE/pet" "$STAGE/food" "$STAGE/image/food" "$STAGE/plugin"
+mkdir -p "$STAGE/lang" "$STAGE/pet" "$STAGE/food" "$STAGE/image/food" "$STAGE/plugin" "$STAGE/text"
 cp "$ROOT/mod/info.lps" "$ROOT/mod/icon.png" "$STAGE/"
 cp "$ROOT/mod/lang/"*.lps "$STAGE/lang/"
 cp "$ROOT/mod/pet/"*.lps "$STAGE/pet/"
 cp "$ROOT/mod/food/"*.lps "$STAGE/food/"
+cp "$ROOT/mod/text/"*.lps "$STAGE/text/"
 cp "$ROOT/mod/image/food/"*.png "$STAGE/image/food/"
 cp "$ROOT/src/VPet.Plugin.GoldenBoost/bin/$CONFIG/VPet.Plugin.GoldenBoost.dll" "$STAGE/plugin/"
 
