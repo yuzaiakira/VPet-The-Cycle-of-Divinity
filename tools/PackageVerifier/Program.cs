@@ -51,7 +51,7 @@ Check(icon.Exists && icon.Length <= 512 * 1024, $"icon.png exists and is at most
 foreach (FileInfo lang in new DirectoryInfo(Path.Combine(modDir.FullName, "lang")).EnumerateFiles("*.lps"))
 {
     var lps = new LPS_D(File.ReadAllText(lang.FullName));
-    Check(lps.Any(line => line.Name == "Trader" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates Trader");
+    Check(lps.Any(line => line.Name == "Architect of Worlds" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates Architect of Worlds");
     Check(lps.Any(line => line.Name == "programing learning" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates programing learning");
     Check(lps.Any(line => line.Name == "Fruit of Knowledge" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates Fruit of Knowledge");
     Check(lps.Any(line => line.Name == "A sacred fruit gifted by the Creator. A single bite grants the wisdom of a thousand lifetimes, but every blessing comes with a price." && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates the gift description");
@@ -137,19 +137,19 @@ if (petFile.Exists)
     ILine? header = pet.First();
     Check(header is not null && header.Name.Equals("pet", StringComparison.OrdinalIgnoreCase) && header.Info == "vup", "pet file targets the default vup pet");
     ILine[] works = pet.FindAllLine("work");
-    Check(works.Length == 2, $"pet file adds Trader and programing learning ({works.Length})");
-    ILine? trader = works.FirstOrDefault(work => work.GetString("Name") == "Trader");
+    Check(works.Length == 2, $"pet file adds Architect of Worlds and programing learning ({works.Length})");
+    ILine? architect = works.FirstOrDefault(work => work.GetString("Name") == "Architect of Worlds");
     ILine? learning = works.FirstOrDefault(work => work.GetString("Name") == "programing learning");
-    Check(trader is not null, "Trader work exists");
+    Check(architect is not null, "Architect of Worlds work exists");
     Check(learning is not null, "programing learning study exists");
-    if (trader is not null)
+    if (architect is not null)
     {
-        Check(trader.GetString("Type") == "Work", "Trader is a Work");
-        Check(trader.GetInt("LevelLimit") >= 10, $"Trader LevelLimit is at least 10 ({trader.GetInt("LevelLimit")})");
-        Check(string.Equals(trader.GetString("Graph"), "worktwo", StringComparison.OrdinalIgnoreCase), "Trader animation graph is worktwo (Livestreaming)");
-        Check(trader.GetDouble("MoneyBase") == 22.9, $"Trader MoneyBase is the level-10 cap 22.9 ({trader.GetDouble("MoneyBase")})");
-        Check(trader.GetDouble("StrengthFood") == 10.46 && trader.GetDouble("StrengthDrink") == 0 && trader.GetDouble("Feeling") == 0 && trader.GetInt("Time") == 60 && trader.GetDouble("FinishBonus") == 0.1,
-            "Trader costs keep the level-10 MoneyBase at the legal cap");
+        Check(architect.GetString("Type") == "Work", "Architect of Worlds is a Work");
+        Check(architect.GetInt("LevelLimit") == 900, $"Architect of Worlds LevelLimit is 900 ({architect.GetInt("LevelLimit")})");
+        Check(string.Equals(architect.GetString("Graph"), "calligraphy", StringComparison.OrdinalIgnoreCase), "Architect of Worlds animation graph is calligraphy (Learn Calligraphy)");
+        Check(architect.GetDouble("MoneyBase") == 1090.9, $"Architect of Worlds MoneyBase is the level-900 cap 1090.9 ({architect.GetDouble("MoneyBase")})");
+        Check(architect.GetDouble("StrengthFood") == 228.67 && architect.GetDouble("StrengthDrink") == 0 && architect.GetDouble("Feeling") == 0 && architect.GetInt("Time") == 60 && architect.GetDouble("FinishBonus") == 0.1,
+            "Architect of Worlds costs keep the level-900 MoneyBase at the legal cap");
     }
     if (learning is not null)
     {

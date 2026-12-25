@@ -1,13 +1,15 @@
 # VPet Golden Boost
 
-A mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that adds the **Trader** job, the **programing learning** study, the gift **Fruit of Knowledge**, $1 refill items, and **The Last Wish**, which returns the pet to level 1.
+A mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that adds the **Architect of Worlds** job, the **programing learning** study, the gift **Fruit of Knowledge**, $1 refill items, and **The Last Wish**, which returns the pet to level 1.
 
-- Unlocks at **level 10**.
-- Uses the **Livestreaming** animation (`Graph#worktwo`).
+**Architect of Worlds**
+- Unlocks at **level 900**.
+- Uses the **Learn Calligraphy** animation (`Graph#calligraphy`).
 - Duration, finish bonus, and panel layout still match **Copywriting**.
-- `MoneyBase` is **22.9**, the highest base pay the game allows for a level-10 Work with finish bonus 0.1.
-- Hunger cost is **10.46**, the lowest cost that still lets automatic balancing keep `MoneyBase` at 22.9. Thirst and mood costs are 0.
-- As the pet levels up, the game's work multiplier rises: `level / 20`. At level 40 the job can run at x2, at level 60 at x3, and so on.
+- `MoneyBase` is **1090.9**, the highest base pay the game allows for a level-900 Work with finish bonus 0.1.
+- Hunger cost is **228.67**, the lowest cost that still lets automatic balancing keep `MoneyBase` at 1090.9. Thirst and mood costs are 0.
+- As the pet levels up, the game's work multiplier rises: `level / 910`. At level 1820 the job can run at x2, at level 2730 at x3, and so on.
+- Keep **Automatically calculate reasonable price** off. If it is on, the game lowers this job's level requirement to 200.
 
 **programing learning**
 - Study activity, unlocks at **level 10**.
@@ -66,7 +68,7 @@ The Last Wish needs the code plugin. When VPet asks, enable the code plugin for 
 
 ## Using
 
-Open the work menu and choose **Trader**, or the study menu and choose **programing learning**. The pet must be at least level 10. Trader plays the Livestreaming animation. programing learning plays the Bug fixing animation.
+Open the work menu and choose **Architect of Worlds**, or the study menu and choose **programing learning**. Architect of Worlds needs level 900 and plays the Learn Calligraphy animation. programing learning needs level 10 and plays the Bug fixing animation.
 
 Buy **Fruit of Knowledge** from the Gift tab. It costs $1. Turn off automatic price calculation first, otherwise the shop price is rewritten.
 
@@ -76,11 +78,11 @@ Work pay is settled by the game: each logic tick adds `TimePass × MoneyBase × 
 
 ## Game balance
 
-The official cap for a level-10 Work with finish bonus 0.1 is:
+The official cap for a level-900 Work with finish bonus 0.1 is:
 
-`(1.1 × 10 + 10) × 1.2 / 1.1 = 22.909...`
+`(1.1 × 900 + 10) × 1.2 / 1.1 = 1090.909...`
 
-Trader uses `MoneyBase#22.9` and a hunger cost high enough that `FixOverLoad()` keeps that cap.
+Architect of Worlds uses `MoneyBase#1090.9` and a hunger cost high enough that `FixOverLoad()` keeps that cap. The reward-to-cost ratio must also stay at or below 1.4.
 
 For Study, the same formula is multiplied by 10. At level 10 with finish bonus 0, the Study cap is **252**. programing learning uses that value. Both activities stay inside the game's overload check.
 

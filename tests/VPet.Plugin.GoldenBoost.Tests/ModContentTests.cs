@@ -29,7 +29,7 @@ public class ModContentTests
     }
 
     [Fact]
-    public void PetFile_AddsTraderWorkFromCopywritingAndLivestreaming()
+    public void PetFile_AddsArchitectOfWorldsWorkFromCalligraphy()
     {
         var lps = new LpsDocument(File.ReadAllText(Path.Combine(ModDir.FullName, "pet", "vup.lps")));
         ILine pet = Assert.IsAssignableFrom<ILine>(lps.First());
@@ -39,16 +39,16 @@ public class ModContentTests
         ILine[] works = lps.FindAllLine("work");
         Assert.Equal(2, works.Length);
 
-        ILine trader = Assert.Single(works, work => work.GetString("Name") == "Trader");
-        Assert.Equal("Work", trader.GetString("Type"));
-        Assert.Equal(22.9, trader.GetDouble("MoneyBase"));
-        Assert.Equal("worktwo", trader.GetString("Graph"));
-        Assert.Equal(10, trader.GetInt("LevelLimit"));
-        Assert.Equal(10.46, trader.GetDouble("StrengthFood"));
-        Assert.Equal(0, trader.GetDouble("StrengthDrink"));
-        Assert.Equal(0, trader.GetDouble("Feeling"));
-        Assert.Equal(60, trader.GetInt("Time"));
-        Assert.Equal(0.1, trader.GetDouble("FinishBonus"));
+        ILine architect = Assert.Single(works, work => work.GetString("Name") == "Architect of Worlds");
+        Assert.Equal("Work", architect.GetString("Type"));
+        Assert.Equal(1090.9, architect.GetDouble("MoneyBase"));
+        Assert.Equal("calligraphy", architect.GetString("Graph"));
+        Assert.Equal(900, architect.GetInt("LevelLimit"));
+        Assert.Equal(228.67, architect.GetDouble("StrengthFood"));
+        Assert.Equal(0, architect.GetDouble("StrengthDrink"));
+        Assert.Equal(0, architect.GetDouble("Feeling"));
+        Assert.Equal(60, architect.GetInt("Time"));
+        Assert.Equal(0.1, architect.GetDouble("FinishBonus"));
 
         ILine learning = Assert.Single(works, work => work.GetString("Name") == "programing learning");
         Assert.Equal("Study", learning.GetString("Type"));
@@ -75,7 +75,7 @@ public class ModContentTests
     public void LangFile_TranslatesAddedJobs(string culture)
     {
         var lps = new LPS_D(File.ReadAllText(Path.Combine(ModDir.FullName, "lang", culture + ".lps")));
-        Assert.Contains(lps, line => line.Name == "Trader" && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "Architect of Worlds" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "programing learning" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Fruit of Knowledge" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "A sacred fruit gifted by the Creator. A single bite grants the wisdom of a thousand lifetimes, but every blessing comes with a price." && !string.IsNullOrWhiteSpace(line.Info));
