@@ -132,7 +132,7 @@ This mod no longer grants XP or money from a menu. The previous claim plugin was
 
 ```bash
 ./build.sh                 # tests, package, verification
-./build.sh --install       # same, then copy into <game>/mod/1200_GoldenBoost
+./build.sh --install       # same, then copy into <game>/mod/The Cycle of Divinity
 ./build.sh --uninstall     # remove the installed mod folder
 ./build.sh --skip-tests
 ```
@@ -140,13 +140,13 @@ This mod no longer grants XP or money from a menu. The previous claim plugin was
 Override the game path with `VPET_GAME_DIR=/path/to/VPet`. Close VPet before installing or uninstalling.
 
 Outputs:
-- `dist/1200_GoldenBoost/`
+- `dist/The Cycle of Divinity/`
 - `dist/VPet-Golden-Boost.zip` and its `.sha256` checksum
 
 ## Installing
 
 1. Close VPet.
-2. Run `./build.sh --install`, or copy `dist/1200_GoldenBoost` into `<VPet install>/mod/`.
+2. Run `./build.sh --install`, or copy `dist/The Cycle of Divinity` into `<VPet install>/mod/`.
 3. Start VPet and enable **The Cycle of Divinity** in **System → Settings → MOD Management**.
 4. Restart VPet if asked.
 
@@ -175,7 +175,7 @@ With automatic price calculation enabled, a $1 gift is rewritten when its recomm
 ## Uninstalling
 
 1. Close VPet.
-2. Run `./build.sh --uninstall`, or delete `<VPet install>/mod/1200_GoldenBoost`.
+2. Run `./build.sh --uninstall`, or delete `<VPet install>/mod/The Cycle of Divinity`.
 3. Restart VPet.
 
 ## Project layout

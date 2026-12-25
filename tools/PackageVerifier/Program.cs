@@ -35,8 +35,8 @@ Check(metadata is not null, "info.lps exists and is readable by ModInfoReader");
 if (metadata is null)
     return 1;
 Check(metadata.Warnings.Count == 0, "info.lps parses without warnings " + string.Join("; ", metadata.Warnings));
-Check(metadata.Name == "GoldenBoost", $"vupmod name is GoldenBoost ({metadata.Name})");
-Check(File.ReadAllText(Path.Combine(modDir.FullName, "info.lps")).Contains("GoldenBoost#The Cycle of Divinity"), "displayed mod name is The Cycle of Divinity");
+Check(metadata.Name == "The Cycle of Divinity", $"vupmod name is The Cycle of Divinity ({metadata.Name})");
+Check(File.ReadAllText(Path.Combine(modDir.FullName, "info.lps")).Contains("vupmod#The Cycle of Divinity"), "displayed mod name is The Cycle of Divinity");
 Check(metadata.GameVer > 0, $"gamever is set ({metadata.GameVer})");
 if (gameVersion is int installed)
     Check(metadata.GameVer / 1000 == installed / 1000 && metadata.GameVer <= installed, $"gamever {metadata.GameVer} matches installed game {installed}");

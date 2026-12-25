@@ -12,7 +12,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TESTS="$ROOT/tests/VPet.Plugin.GoldenBoost.Tests/VPet.Plugin.GoldenBoost.Tests.csproj"
 VERIFIER="$ROOT/tools/PackageVerifier/PackageVerifier.csproj"
-MOD_FOLDER="1200_GoldenBoost"
+MOD_FOLDER="The Cycle of Divinity"
+LEGACY_MOD_FOLDER="1200_GoldenBoost"
 DIST="$ROOT/dist"
 CONFIG=Release
 VERSION="$(sed -n 's/.*ver#\([0-9]*\).*/\1/p' "$ROOT/mod/info.lps" | head -1)"
@@ -51,7 +52,7 @@ GAME_DIR="$(find_game_dir || true)"
 if (( UNINSTALL )); then
   [[ -n "$GAME_DIR" ]] || { echo "VPet install not found; set VPET_GAME_DIR." >&2; exit 1; }
   game_running && { echo "Close VPet before uninstalling." >&2; exit 1; }
-  rm -rf -- "$GAME_DIR/mod/$MOD_FOLDER"
+  rm -rf -- "$GAME_DIR/mod/$MOD_FOLDER" "$GAME_DIR/mod/$LEGACY_MOD_FOLDER"
   echo "Removed $GAME_DIR/mod/$MOD_FOLDER"
   exit 0
 fi
@@ -97,12 +98,32 @@ if [[ -n "$GAME_DIR" ]]; then
 fi
 dotnet run --project "$VERIFIER" -c "$CONFIG" -v quiet -- "${VERIFY_ARGS[@]}"
 
+migrate_mod_settings() {
+  local setting="$1"
+  [[ -f "$setting" ]] || return 0
+  python3 - "$setting" <<'PY'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+replacements = (
+    ("goldenboost", "the cycle of divinity"),
+    ("GoldenBoost", "The Cycle of Divinity"),
+)
+for old, new in replacements:
+    text = text.replace(old, new)
+path.write_text(text, encoding="utf-8")
+PY
+}
+
 if (( INSTALL )); then
   [[ -n "$GAME_DIR" ]] || { echo "VPet install not found; set VPET_GAME_DIR." >&2; exit 1; }
   game_running && { echo "Close VPet before installing." >&2; exit 1; }
   TARGET="$GAME_DIR/mod/$MOD_FOLDER"
-  rm -rf -- "$TARGET"
+  rm -rf -- "$TARGET" "$GAME_DIR/mod/$LEGACY_MOD_FOLDER"
   cp -r "$STAGE" "$TARGET"
+  migrate_mod_settings "$GAME_DIR/Setting.lps"
   echo "==> Installed to $TARGET"
 fi
 

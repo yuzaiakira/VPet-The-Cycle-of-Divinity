@@ -18,7 +18,7 @@ public class ModContentTests
 
         Assert.NotNull(metadata);
         Assert.Empty(metadata.Warnings);
-        Assert.Equal("GoldenBoost", metadata.Name);
+        Assert.Equal("The Cycle of Divinity", metadata.Name);
         Assert.Equal(11085, metadata.GameVer);
         Assert.Contains("pet", metadata.ContentTags);
         Assert.Contains("lang", metadata.ContentTags);

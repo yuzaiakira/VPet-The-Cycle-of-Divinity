@@ -58,7 +58,7 @@ public sealed class FreshStartPlugin : UnifiedPlugin
     {
     }
 
-    public override string PluginName => "GoldenBoost";
+    public override string PluginName => "The Cycle of Divinity";
 
     public override void LoadPlugin()
     {
