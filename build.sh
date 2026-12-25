@@ -1,31 +1,29 @@
 #!/usr/bin/env bash
-# Build, test, package and (optionally) install VPet Golden Boost.
+# Package and (optionally) install VPet Golden Boost.
 #
-#   ./build.sh                  test, build, package and verify (dist/)
+#   ./build.sh                  test, package and verify (dist/)
 #   ./build.sh --install        ...then copy the mod into "$VPET_GAME_DIR/mod"
 #   ./build.sh --uninstall      remove the installed mod folder and exit
 #   ./build.sh --skip-tests     skip the unit tests
-#   ./build.sh --against-game   compile against the installed game's DLLs instead of NuGet
 #
 # VPET_GAME_DIR defaults to the first VPet install found in the usual Steam library paths.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT="$ROOT/src/VPet.Plugin.GoldenBoost/VPet.Plugin.GoldenBoost.csproj"
 TESTS="$ROOT/tests/VPet.Plugin.GoldenBoost.Tests/VPet.Plugin.GoldenBoost.Tests.csproj"
 VERIFIER="$ROOT/tools/PackageVerifier/PackageVerifier.csproj"
 MOD_FOLDER="1200_GoldenBoost"
 DIST="$ROOT/dist"
 CONFIG=Release
+VERSION="$(sed -n 's/.*ver#\([0-9]*\).*/\1/p' "$ROOT/mod/info.lps" | head -1)"
 
-INSTALL=0 UNINSTALL=0 SKIP_TESTS=0 AGAINST_GAME=0
+INSTALL=0 UNINSTALL=0 SKIP_TESTS=0
 for arg in "$@"; do
   case "$arg" in
     --install) INSTALL=1 ;;
     --uninstall) UNINSTALL=1 ;;
     --skip-tests) SKIP_TESTS=1 ;;
-    --against-game) AGAINST_GAME=1 ;;
-    -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
     *) echo "unknown option: $arg" >&2; exit 2 ;;
   esac
 done
@@ -61,42 +59,28 @@ fi
 command -v dotnet >/dev/null || { echo "dotnet SDK 8.0 or newer is required." >&2; exit 1; }
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 
-VERSION="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$PROJECT")"
-echo "==> VPet Golden Boost $VERSION"
-
-BUILD_PROPS=()
-if (( AGAINST_GAME )); then
-  [[ -n "$GAME_DIR" ]] || { echo "--against-game needs a VPet install; set VPET_GAME_DIR." >&2; exit 1; }
-  BUILD_PROPS+=("-p:VPetGameDir=$GAME_DIR")
-  echo "==> Compiling against $GAME_DIR"
-fi
+echo "==> VPet Golden Boost (ver $VERSION)"
 
 if (( ! SKIP_TESTS )); then
   echo "==> Running unit tests"
   dotnet test "$TESTS" -c "$CONFIG" --nologo -v quiet
 fi
 
-echo "==> Building plugin"
-OUT="$ROOT/build/plugin"
-rm -rf "$OUT"
-dotnet build "$PROJECT" -c "$CONFIG" --nologo -v quiet -o "$OUT" "${BUILD_PROPS[@]}"
-
 echo "==> Assembling $DIST/$MOD_FOLDER"
 STAGE="$DIST/$MOD_FOLDER"
 rm -rf "$DIST"
-mkdir -p "$STAGE/plugin" "$STAGE/lang"
+mkdir -p "$STAGE/lang" "$STAGE/pet"
 cp "$ROOT/mod/info.lps" "$ROOT/mod/icon.png" "$STAGE/"
 cp "$ROOT/mod/lang/"*.lps "$STAGE/lang/"
-cp "$OUT/VPet.Plugin.GoldenBoost.dll" "$STAGE/plugin/"
+cp "$ROOT/mod/pet/"*.lps "$STAGE/pet/"
 
-ZIP="$DIST/VPet-Golden-Boost-$VERSION.zip"
+ZIP="$DIST/VPet-Golden-Boost.zip"
 (cd "$DIST" && zip -qrX "$ZIP" "$MOD_FOLDER")
 (cd "$DIST" && sha256sum "$(basename "$ZIP")" > "$(basename "$ZIP").sha256")
 
 echo "==> Verifying package"
 VERIFY_ARGS=("$STAGE")
 if [[ -n "$GAME_DIR" ]]; then
-  VERIFY_ARGS+=(--game-dir "$GAME_DIR")
   LOG_VERSION="$(grep -ao '版本=[0-9]*\.[0-9]*\.[0-9]*' "$GAME_DIR/vpet.log" 2>/dev/null | tail -1 | cut -d= -f2 || true)"
   if [[ -n "$LOG_VERSION" ]]; then
     IFS=. read -r MAJOR MINOR PATCH <<<"$LOG_VERSION"

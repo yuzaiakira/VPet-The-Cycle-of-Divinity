@@ -1,7 +1,7 @@
-vupmod#GoldenBoost:|author#akira:|gamever#11085:|ver#10000:|
+vupmod#GoldenBoost:|author#akira:|gamever#11085:|ver#10100:|
 intro#GoldenBoost_Intro:|
 authorid#0:|
 itemid#0:|
-lang#en:|GoldenBoost#VPet Golden Boost:|GoldenBoost_Intro#Claim large and configurable amounts of XP and money from the Interact menu. Rewards go through the game's own level-up system with overflow-safe limits. Note/com claiming turns off save verification for that save.:|
-lang#zh-Hans:|GoldenBoost#VPet 黄金加速:|GoldenBoost_Intro#在互动菜单中领取大量可自定义的经验和金钱。奖励通过游戏自带的升级系统发放，并带有防溢出的安全上限。注意：领取奖励会关闭该存档的存档校验。:|
-lang#zh-Hant:|GoldenBoost#VPet 黃金加速:|GoldenBoost_Intro#在互動選單中領取大量可自訂的經驗和金錢。獎勵透過遊戲內建的升級系統發放，並帶有防溢位的安全上限。注意：領取獎勵會關閉該存檔的存檔校驗。:|
+lang#en:|GoldenBoost#VPet Golden Boost:|GoldenBoost_Intro#Adds the Trader job. Unlocks at level 10, uses the Livestreaming animation, and otherwise matches Copywriting. Note/com the game may rewrite overloaded job values when automatic calculation is on.:|
+lang#zh-Hans:|GoldenBoost#VPet 黄金加速:|GoldenBoost_Intro#新增 Trader 工作。达到 10 级后解锁，使用直播动画，其余参数与文案相同。注意：开启自动计算时，游戏可能改写超模工作数值。:|
+lang#zh-Hant:|GoldenBoost#VPet 黃金加速:|GoldenBoost_Intro#新增 Trader 工作。達到 10 級後解鎖，使用直播動畫，其餘參數與文案相同。注意：開啟自動計算時，遊戲可能改寫超模工作數值。:|

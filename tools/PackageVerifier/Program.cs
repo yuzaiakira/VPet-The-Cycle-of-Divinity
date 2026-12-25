@@ -1,21 +1,17 @@
-using System.Reflection;
-using System.Reflection.Metadata;
-using System.Reflection.PortableExecutable;
+using LinePutScript;
 using LinePutScript.Dictionary;
-using VPet_Simulator.Unified.Interface;
 using VPet_Simulator.Unified.Services;
 
-// Checks a packaged mod folder the same way the VPet host loads it.
-// Usage: PackageVerifier <mod-folder> [--game-dir <VPet install dir>] [--game-version <int>]
+// Checks a packaged data mod the same way the VPet host loads it.
+// Usage: PackageVerifier <mod-folder> [--game-version <int>]
 
 if (args.Length < 1)
 {
-    Console.Error.WriteLine("usage: PackageVerifier <mod-folder> [--game-dir <dir>] [--game-version <int>]");
+    Console.Error.WriteLine("usage: PackageVerifier <mod-folder> [--game-version <int>]");
     return 2;
 }
 
 var modDir = new DirectoryInfo(args[0]);
-string? gameDir = Option("--game-dir");
 int? gameVersion = int.TryParse(Option("--game-version"), out int v) ? v : null;
 var failures = new List<string>();
 
@@ -39,11 +35,12 @@ Check(metadata is not null, "info.lps exists and is readable by ModInfoReader");
 if (metadata is null)
     return 1;
 Check(metadata.Warnings.Count == 0, "info.lps parses without warnings " + string.Join("; ", metadata.Warnings));
-Check(!string.IsNullOrEmpty(metadata.Name), $"vupmod name is set ({metadata.Name})");
+Check(metadata.Name == "GoldenBoost", $"vupmod name is GoldenBoost ({metadata.Name})");
 Check(metadata.GameVer > 0, $"gamever is set ({metadata.GameVer})");
 if (gameVersion is int installed)
     Check(metadata.GameVer / 1000 == installed / 1000 && metadata.GameVer <= installed, $"gamever {metadata.GameVer} matches installed game {installed}");
-Check(metadata.ContentTags.SetEquals(["plugin", "lang"]), "content folders are exactly plugin/ and lang/ (" + string.Join(",", metadata.ContentTags) + ")");
+Check(metadata.ContentTags.SetEquals(["pet", "lang"]), "content folders are exactly pet/ and lang/ (" + string.Join(",", metadata.ContentTags) + ")");
+Check(!Directory.Exists(Path.Combine(modDir.FullName, "plugin")), "mod ships no code plugin");
 
 var icon = new FileInfo(Path.Combine(modDir.FullName, "icon.png"));
 Check(icon.Exists && icon.Length <= 512 * 1024, $"icon.png exists and is at most 500 KB ({(icon.Exists ? icon.Length : 0)} bytes)");
@@ -51,56 +48,28 @@ Check(icon.Exists && icon.Length <= 512 * 1024, $"icon.png exists and is at most
 foreach (FileInfo lang in new DirectoryInfo(Path.Combine(modDir.FullName, "lang")).EnumerateFiles("*.lps"))
 {
     var lps = new LPS_D(File.ReadAllText(lang.FullName));
-    Check(lps.Count > 0 && lps.All(line => !string.IsNullOrEmpty(line.Name) && !string.IsNullOrEmpty(line.Info)), $"lang/{lang.Name} parses ({lps.Count} entries)");
+    Check(lps.Any(line => line.Name == "Trader" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates Trader");
 }
 
-var pluginDir = new DirectoryInfo(Path.Combine(modDir.FullName, "plugin"));
-FileInfo[] dlls = pluginDir.Exists ? pluginDir.GetFiles("*.dll") : [];
-Check(dlls.Length == 1, $"plugin/ contains exactly one DLL ({string.Join(", ", dlls.Select(d => d.Name))})");
-Check(pluginDir.Exists && pluginDir.GetFiles().All(f => f.Extension == ".dll"), "plugin/ contains no stray files");
-
-string[] hostProvided = ["LinePutScript.dll", "LinePutScript.Localization.dll", "VPet-Simulator.Unified.dll", "VPet-Simulator.Core.Base.dll"];
-foreach (FileInfo dll in dlls)
+var petFile = new FileInfo(Path.Combine(modDir.FullName, "pet", "vup.lps"));
+Check(petFile.Exists, "pet/vup.lps exists");
+if (petFile.Exists)
 {
-    Check(!hostProvided.Contains(dll.Name, StringComparer.OrdinalIgnoreCase), $"{dll.Name} is not a host-provided assembly");
-    Check(!PluginClassifier.ShouldSkip(dll.Name, null), $"{dll.Name} is not skipped by architecture rules");
-    Check(PluginClassifier.Classify(dll.FullName) == PluginKind.Unified, $"{dll.Name} is classified as a Unified plugin (not LegacyWindows)");
-
-    using (var pe = new PEReader(File.OpenRead(dll.FullName)))
+    var pet = new LpsDocument(File.ReadAllText(petFile.FullName));
+    ILine? header = pet.First();
+    Check(header is not null && header.Name.Equals("pet", StringComparison.OrdinalIgnoreCase) && header.Info == "vup", "pet file targets the default vup pet");
+    ILine[] works = pet.FindAllLine("work");
+    Check(works.Length == 1, $"pet file adds exactly one work ({works.Length})");
+    if (works.Length == 1)
     {
-        MetadataReader md = pe.GetMetadataReader();
-        Check((pe.PEHeaders.CorHeader!.Flags & CorFlags.ILOnly) != 0 && pe.PEHeaders.CoffHeader.Machine == Machine.I386 && (pe.PEHeaders.CorHeader.Flags & CorFlags.Requires32Bit) == 0,
-            $"{dll.Name} is AnyCPU IL-only");
-        foreach (AssemblyReferenceHandle handle in md.AssemblyReferences)
-        {
-            AssemblyReference reference = md.GetAssemblyReference(handle);
-            string name = md.GetString(reference.Name);
-            Console.WriteLine($"      references {name} {reference.Version}");
-            if (gameDir is null)
-                continue;
-            string candidate = Path.Combine(gameDir, name + ".dll");
-            if (File.Exists(candidate))
-            {
-                Version installedVersion = AssemblyName.GetAssemblyName(candidate).Version!;
-                Check(installedVersion >= reference.Version, $"game provides {name} {installedVersion} (needs {reference.Version})");
-            }
-            else
-            {
-                Check(false, $"game directory provides {name}.dll");
-            }
-        }
-    }
-
-    Assembly assembly = Assembly.LoadFrom(dll.FullName);
-    Type[] entries = assembly.GetExportedTypes().Where(t => t.BaseType == typeof(UnifiedPlugin)).ToArray();
-    Check(entries.Length == 1, $"{dll.Name} exports exactly one direct UnifiedPlugin subclass ({string.Join(", ", entries.Select(t => t.FullName))})");
-    foreach (Type entry in entries)
-    {
-        var plugin = (UnifiedPlugin)Activator.CreateInstance(entry, [null])!;
-        Check(plugin.PluginName == metadata.Name, $"PluginName \"{plugin.PluginName}\" equals the mod name");
-        Check(entry.GetMethod(nameof(UnifiedPlugin.Setting))!.DeclaringType != typeof(UnifiedPlugin), "plugin overrides Setting() so the MOD manager shows a Settings button");
-        string fullName = entry.FullName ?? "";
-        Check(!fullName.Contains("modmaker", StringComparison.OrdinalIgnoreCase) && !fullName.Contains("dlc", StringComparison.OrdinalIgnoreCase), "entry type name avoids host-reserved words");
+        ILine work = works[0];
+        Check(work.GetString("Type") == "Work", "Trader is a Work");
+        Check(work.GetString("Name") == "Trader", "work name is Trader");
+        Check(work.GetInt("LevelLimit") >= 10, $"LevelLimit is at least 10 ({work.GetInt("LevelLimit")})");
+        Check(string.Equals(work.GetString("Graph"), "worktwo", StringComparison.OrdinalIgnoreCase), "animation graph is worktwo (Livestreaming)");
+        Check(work.GetDouble("MoneyBase") == 10000, $"MoneyBase is 10000 ({work.GetDouble("MoneyBase")})");
+        Check(work.GetDouble("StrengthFood") == 3.5 && work.GetDouble("StrengthDrink") == 2.5 && work.GetDouble("Feeling") == 1 && work.GetInt("Time") == 60 && work.GetDouble("FinishBonus") == 0.1,
+            "remaining parameters match Copywriting");
     }
 }
 
