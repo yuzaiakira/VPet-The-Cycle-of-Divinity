@@ -2,6 +2,78 @@
 
 A mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that adds the **Architect of Worlds** job, the gift **Fruit of Knowledge**, $1 refill items, and **The Last Wish**, which returns the pet to level 1.
 
+## The Cycle of Divinity
+
+One day, the gods decided to bestow a gift upon their favorite creation—a gift no mortal had ever been deemed worthy of receiving. It was known as the **Fruit of Knowledge**, a sacred fruit containing the wisdom, knowledge, and experience of a thousand lifetimes.
+
+Upon consuming the fruit, he underwent an extraordinary transformation. His experience grew beyond imagination, while his body and spirit were revitalized. His stamina, health, happiness, and affection flourished, and both hunger and thirst faded away. For the first time, he felt capable of unlocking his true potential.
+
+As time passed, his abilities continued to grow. Tasks that once seemed impossible became effortless. He surpassed one limitation after another until he finally earned a title reserved for the most powerful beings in existence: **Architect of Worlds**.
+
+His responsibilities were no longer those of an ordinary mortal. He created new worlds, breathed life into barren lands, and shaped the very laws that governed their existence. With every world he created, his wealth and power grew, bringing him ever closer to divinity.
+
+But such extraordinary power came at a price.
+
+As his abilities grew, so did his needs. His body no longer functioned like that of an ordinary mortal, and the simple things that once sustained him were no longer enough.
+
+To restore his stamina, he relied on **Infinite Energy**, a legendary source of power that allowed him to continue creating worlds without the need for lengthy periods of rest.
+
+To satisfy his endless hunger, he consumed the **Godlike Burger**, a meal worthy of the gods themselves, capable of satisfying even the insatiable appetite of an Architect of Worlds.
+
+His thirst could only be quenched by **Ocean in a Bottle**, a magical drink containing the refreshing essence of an entire ocean within a single bottle.
+
+And whenever the weight of his responsibilities and the loneliness of his growing power became overwhelming, he turned to **Happiness Overload**, a legendary treat that washed away his sorrow and restored joy to his life.
+
+These extraordinary items became essential to his survival, and much of his wealth was spent acquiring them. Nevertheless, he continued his work, creating countless worlds and growing more powerful with each passing day.
+
+Eventually, after years of dedication, he transcended every mortal limitation and ascended to godhood.
+
+At first, his new existence was magnificent. No dream was beyond his reach, no task was too difficult, and no obstacle could stand in his way. Everything he had ever wished for was finally his.
+
+But as time passed, excitement slowly gave way to boredom.
+
+Creating new worlds no longer brought him joy. Endless wealth had lost its meaning, and the power he had once dreamed of no longer fascinated him. Even Happiness Overload could only temporarily fill the emptiness within him.
+
+The being who had once dreamed of possessing everything now longed for the days when even the smallest achievements required effort. He missed the exhaustion after a hard day's work, the excitement of reaching a goal, and even the failures that had once inspired him to try again.
+
+At last, he realized that the true value of life was not found in having everything, but in the journey of pursuing the things he had yet to achieve.
+
+He no longer wished to be a god.
+
+He simply wished to be mortal again.
+
+Among the forgotten legends of the gods, there was mention of an extraordinarily rare potion known as **The Last Wish**. Unlike every other divine gift, this potion granted neither power nor wisdom. Instead, it stripped away the experience and abilities of those who consumed it, returning them to the very beginning—Level 1.
+
+However, obtaining this potion was an almost impossible task, even for a god. Despite his immeasurable wealth and extraordinary power, he would have to work harder than ever before to acquire it.
+
+For the first time in countless years, he had a purpose again—a goal that could not be achieved effortlessly.
+
+He returned to his duties as the Architect of Worlds. He created countless new worlds, accumulated vast fortunes, and endured challenges that tested him even at the height of his divine power.
+
+Finally, after countless struggles, he obtained The Last Wish.
+
+Holding the potion in his hands, he reflected on everything he had experienced: the sacred fruit bestowed upon him by the gods, the worlds he had created, and the extraordinary power that had once been his greatest ambition.
+
+He smiled, closed his eyes, and whispered:
+
+*"Once, I dreamed of having the power of the gods. Now, my only wish is to be mortal again."*
+
+Without hesitation or regret, he drank the potion.
+
+His divine power vanished. His knowledge and experience faded away, and his place among the gods was lost. Once again, he opened his eyes to the world as an ordinary being at Level 1.
+
+But this time, he was happy.
+
+An entire world of possibilities lay before him once more. He could explore, pursue his dreams, make mistakes, learn from his failures, and celebrate even the smallest achievements.
+
+He was no longer in a hurry to become a god.
+
+**For after experiencing absolute power, he had finally understood that the greatest gift of the gods was not the ability to possess everything, but the opportunity to begin again.**
+
+*And so, the cycle began anew\...*
+
+## Contents
+
 **Architect of Worlds**
 - Unlocks at **level 900**.
 - Uses the **Learn Calligraphy** animation (`Graph#calligraphy`).
