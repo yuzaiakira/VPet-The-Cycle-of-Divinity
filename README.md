@@ -74,6 +74,8 @@ He was no longer in a hurry to become a god.
 
 ## ⚠️ Important Notice
 
+![A quiet sunset among floating ruins](docs/important-notice.png)
+
 The Cycle of Divinity is not designed to preserve the original balance of VPet Simulator. Its powerful items and accelerated progression may make the game feel less challenging and eventually lead to boredom — just as described in the story.
 
 This is an intentional part of the experience.
@@ -193,6 +195,7 @@ src/VPet.Plugin.GoldenBoost/
 tests/VPet.Plugin.GoldenBoost.Tests/
 tools/PackageVerifier/
 tools/make_icon.py
+docs/important-notice.png
 LICENSE
 NOTICE
 ```
