@@ -37,12 +37,12 @@ public class ModContentTests
         ILine work = Assert.Single(lps.FindAllLine("work"));
         Assert.Equal("Work", work.GetString("Type"));
         Assert.Equal("Trader", work.GetString("Name"));
-        Assert.Equal(10000, work.GetDouble("MoneyBase"));
+        Assert.Equal(22.9, work.GetDouble("MoneyBase"));
         Assert.Equal("worktwo", work.GetString("Graph"));
         Assert.Equal(10, work.GetInt("LevelLimit"));
-        Assert.Equal(3.5, work.GetDouble("StrengthFood"));
-        Assert.Equal(2.5, work.GetDouble("StrengthDrink"));
-        Assert.Equal(1, work.GetDouble("Feeling"));
+        Assert.Equal(10.5, work.GetDouble("StrengthFood"));
+        Assert.Equal(0, work.GetDouble("StrengthDrink"));
+        Assert.Equal(0, work.GetDouble("Feeling"));
         Assert.Equal(60, work.GetInt("Time"));
         Assert.Equal(0.1, work.GetDouble("FinishBonus"));
         Assert.Equal("000000", work.GetString("BorderBrush"));

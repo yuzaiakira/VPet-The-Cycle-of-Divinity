@@ -4,8 +4,10 @@ A data mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) tha
 
 - Unlocks at **level 10**.
 - Uses the **Livestreaming** animation (`Graph#worktwo`).
-- Other parameters match **Copywriting**: hunger 3.5, thirst 2.5, mood 1, 60 minutes, finish bonus 0.1, and the same work-panel colors and layout.
-- `MoneyBase` is **10000**.
+- Duration, finish bonus, and panel layout still match **Copywriting**.
+- `MoneyBase` is **22.9**, the highest base pay the game allows for a level-10 Work with finish bonus 0.1.
+- Hunger cost is **10.5** so automatic balancing keeps that cap instead of rewriting the job down.
+- As the pet levels up, the game's work multiplier rises: `level / 20`. At level 40 the job can run at x2, at level 60 at x3, and so on.
 
 This mod no longer grants XP or money from a menu. The previous claim plugin was removed. Jobs are loaded through the game's normal pet/work LPS format.
 
@@ -49,11 +51,11 @@ Work pay is settled by the game: each logic tick adds `TimePass × MoneyBase × 
 
 ## Game balance
 
-The official mod balance rules cap work rewards. For a Work at level 10 with finish bonus 0.1, the `MoneyBase` cap is about 23. `MoneyBase#10000` is far above that cap.
+The official cap for a level-10 Work with finish bonus 0.1 is:
 
-On this Linux build, unless `gameconfig.noAutoCal` is set, startup calls `FixOverLoad()` on every work. That rewrites overloaded `MoneyBase` values. If save verification is still on, starting an overloaded job is cancelled.
+`(1.1 × 10 + 10) × 1.2 / 1.1 = 22.909...`
 
-To keep the requested `MoneyBase` of 10000, the player would have to turn off automatic calculation and save verification. That is a game setting, not something this mod changes.
+Trader uses `MoneyBase#22.9` and a hunger cost high enough that `FixOverLoad()` keeps that cap. The job stays inside the game's overload check.
 
 ## Uninstalling
 
