@@ -17,9 +17,11 @@ A data mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) tha
 
 **If Only I Bought It**
 - Gift in the shop's Gift category, price **$1**.
-- `Exp` is **104**, the highest XP a $1 item can give before the game raises the price.
-- Also restores a little strength, hunger, thirst, mood, health, and likability, using the leftover $1 budget.
+- `Exp` is **1000000000**.
+- Also restores strength, hunger, thirst, mood, health, and likability.
 - Description: *Imagine buying this in 2011. You wouldn't be working today.*
+- Turn **off** Settings → **Automatically calculate reasonable price**, then restart. Leave it on and the game raises this gift's price.
+- The first overpowered purchase asks for confirmation. Accepting it turns off save verification for that save. A $0 gift cannot grant XP while verification is on, so $1 is the cheapest price that still gives XP.
 
 This mod no longer grants XP or money from a menu. The previous claim plugin was removed. Jobs and gifts are loaded through the game's normal LPS formats.
 
@@ -59,7 +61,7 @@ No code-plugin permission is required.
 
 Open the work menu and choose **Trader**, or the study menu and choose **programing learning**. The pet must be at least level 10. Trader plays the Livestreaming animation. programing learning plays the Bug fixing animation.
 
-Buy **If Only I Bought It** from the Gift tab. It costs $1.
+Buy **If Only I Bought It** from the Gift tab. It costs $1. Turn off automatic price calculation first, otherwise the shop price is rewritten.
 
 Work pay is settled by the game: each logic tick adds `TimePass × MoneyBase × efficiency`, then a finish bonus is added when the job completes.
 
@@ -73,7 +75,7 @@ Trader uses `MoneyBase#22.9` and a hunger cost high enough that `FixOverLoad()` 
 
 For Study, the same formula is multiplied by 10. At level 10 with finish bonus 0, the Study cap is **252**. programing learning uses that value. Both activities stay inside the game's overload check.
 
-A $1 gift is legal only while its recommended price stays at or below `10 + 1 / 0.7`. With no other stats, that allows **104** XP. A higher XP value makes the game raise the shop price. The gift uses 104 XP and spends the remaining budget on positive stats.
+With automatic price calculation enabled, a $1 gift is rewritten when its recommended price is too high. `If Only I Bought It` is intentionally above that limit. Disable automatic calculation so the $1 price and the full XP stay in place.
 
 ## Uninstalling
 

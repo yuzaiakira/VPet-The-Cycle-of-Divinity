@@ -82,14 +82,14 @@ public class ModContentTests
     }
 
     [Fact]
-    public void GiftFile_AddsIfOnlyIBoughtItAtTheLegalOneDollarCap()
+    public void GiftFile_AddsIfOnlyIBoughtItAsAOneDollarXpGift()
     {
         var lps = new LpsDocument(File.ReadAllText(Path.Combine(ModDir.FullName, "food", "gift.lps")));
         ILine gift = Assert.Single(lps.FindAllLine("food"), item => item.GetString("name") == "If Only I Bought It");
 
         Assert.Equal("Gift", gift.GetString("type"));
         Assert.Equal(1, gift.GetDouble("price"));
-        Assert.Equal(104, gift.GetInt("Exp"));
+        Assert.Equal(1000000000, gift.GetInt("Exp"));
         Assert.Equal("gift", gift.GetString("graph"));
         Assert.Equal("Imagine buying this in 2011. You wouldn't be working today.", gift.GetString("desc"));
         Assert.True(gift.GetDouble("Strength") > 0);
@@ -98,15 +98,6 @@ public class ModContentTests
         Assert.True(gift.GetDouble("Feeling") > 0);
         Assert.True(gift.GetDouble("Health") > 0);
         Assert.True(gift.GetDouble("Likability") > 0);
-
-        double realPrice = ((gift.GetInt("Exp") / 3)
-            + gift.GetDouble("Strength") / 5.0
-            + gift.GetDouble("StrengthDrink") / 3.0
-            + gift.GetDouble("StrengthFood") / 2.0
-            + gift.GetDouble("Feeling") / 6.0) / 3.0
-            + gift.GetDouble("Health")
-            + gift.GetDouble("Likability") * 10.0;
-        Assert.True(gift.GetDouble("price") >= (realPrice - 10.0) * 0.7);
 
         string icon = Path.Combine(ModDir.FullName, "image", "food", "If Only I Bought It.png");
         Assert.True(File.Exists(icon));
