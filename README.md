@@ -24,7 +24,7 @@ A data mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) tha
 - The first overpowered purchase asks for confirmation. Accepting it turns off save verification for that save. A $0 gift cannot grant XP while verification is on, so $1 is the cheapest price that still gives XP.
 
 **Refill items**
-- **Golden Stamina** is a Functional item and fills stamina.
+- **Infinite Energy** is a Functional item and fills stamina. Description: *One sip, unlimited energy. Sleep is now an optional feature.*
 - **Godlike Burger** is a Meal and fills hunger. Description: *One bite, and hunger becomes a distant memory. Even the gods couldn't finish this burger.*
 - **Golden Mood** is a Snack and fills mood.
 - **Golden Thirst** is a Drink and fills thirst.
@@ -101,7 +101,7 @@ mod/
   food/gift.lps
   food/fill.lps
   image/food/If Only I Bought It.png
-  image/food/Golden Stamina.png
+  image/food/Infinite Energy.png
   image/food/Godlike Burger.png
   image/food/Golden Mood.png
   image/food/Golden Thirst.png

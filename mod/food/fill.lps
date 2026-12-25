@@ -1,4 +1,4 @@
-food:|name#Golden Stamina:|type#Functional:|Exp#0:|Strength#100000:|StrengthDrink#0:|StrengthFood#0:|Feeling#0:|Health#0:|price#1:|graph#drink:|desc#Fills stamina.:|
+food:|name#Infinite Energy:|type#Functional:|Exp#0:|Strength#100000:|StrengthDrink#0:|StrengthFood#0:|Feeling#0:|Health#0:|price#1:|graph#drink:|desc#One sip, unlimited energy. Sleep is now an optional feature.:|
 food:|name#Godlike Burger:|type#Meal:|Exp#0:|Strength#0:|StrengthDrink#0:|StrengthFood#100000:|Feeling#0:|Health#0:|price#1:|graph#eat:|desc#One bite, and hunger becomes a distant memory. Even the gods couldn't finish this burger.:|
 food:|name#Golden Mood:|type#Snack:|Exp#0:|Strength#0:|StrengthDrink#0:|StrengthFood#0:|Feeling#100000:|Health#0:|price#1:|graph#eat:|desc#Fills mood.:|
 food:|name#Golden Thirst:|type#Drink:|Exp#0:|Strength#0:|StrengthDrink#100000:|StrengthFood#0:|Feeling#0:|Health#0:|price#1:|graph#drink:|desc#Fills thirst.:|

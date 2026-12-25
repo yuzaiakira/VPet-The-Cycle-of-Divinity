@@ -79,7 +79,8 @@ public class ModContentTests
         Assert.Contains(lps, line => line.Name == "programing learning" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "If Only I Bought It" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Imagine buying this in 2011. You wouldn't be working today." && !string.IsNullOrWhiteSpace(line.Info));
-        Assert.Contains(lps, line => line.Name == "Golden Stamina" && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "Infinite Energy" && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "One sip, unlimited energy. Sleep is now an optional feature." && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Godlike Burger" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "One bite, and hunger becomes a distant memory. Even the gods couldn't finish this burger." && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Golden Mood" && !string.IsNullOrWhiteSpace(line.Info));
@@ -93,7 +94,9 @@ public class ModContentTests
         ILine[] foods = lps.FindAllLine("food");
         Assert.Equal(4, foods.Length);
 
-        AssertFill(foods, "Golden Stamina", "Functional", "Strength", "drink");
+        AssertFill(foods, "Infinite Energy", "Functional", "Strength", "drink");
+        ILine energy = Assert.Single(foods, item => item.GetString("name") == "Infinite Energy");
+        Assert.Equal("One sip, unlimited energy. Sleep is now an optional feature.", energy.GetString("desc"));
         AssertFill(foods, "Godlike Burger", "Meal", "StrengthFood", "eat");
         ILine burger = Assert.Single(foods, item => item.GetString("name") == "Godlike Burger");
         Assert.Equal("One bite, and hunger becomes a distant memory. Even the gods couldn't finish this burger.", burger.GetString("desc"));
