@@ -72,6 +72,18 @@ He was no longer in a hurry to become a god.
 
 *And so, the cycle began anew\...*
 
+## ⚠️ Important Notice
+
+The Cycle of Divinity is not designed to preserve the original balance of VPet Simulator. Its powerful items and accelerated progression may make the game feel less challenging and eventually lead to boredom — just as described in the story.
+
+This is an intentional part of the experience.
+
+To fully enjoy this mod, I encourage you to follow its narrative, experience the journey from mortality to godhood, discover the emptiness of having everything, and ultimately embrace the opportunity to begin again.
+
+This mod is intended for players who want to experience a different side of VPet Simulator, explore the limits of power, and discover the meaning of progression through an endless cycle of ascension and rebirth.
+
+**Don't rush toward godhood. Enjoy the journey.**
+
 ## Contents
 
 **Architect of Worlds**
