@@ -121,7 +121,7 @@ if (resetFile.Exists)
     if (reset is not null)
     {
         Check(string.Equals(reset.GetString("type"), "Drug", StringComparison.OrdinalIgnoreCase), "The Last Wish is a Drug so auto-buy will not use it");
-        Check(reset.GetDouble("price") == 1, $"The Last Wish price is 1 ({reset.GetDouble("price")})");
+        Check(reset.GetDouble("price") == 10000000, $"The Last Wish price is 10000000 ({reset.GetDouble("price")})");
         Check(reset.GetString("desc") == "You had everything, yet you lost the meaning of everything. Give up your divinity and begin again.", "The Last Wish description is set");
     }
 }

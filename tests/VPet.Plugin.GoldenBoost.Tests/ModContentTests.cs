@@ -97,7 +97,7 @@ public class ModContentTests
         var lps = new LpsDocument(File.ReadAllText(Path.Combine(ModDir.FullName, "food", "reset.lps")));
         ILine reset = Assert.Single(lps.FindAllLine("food"), item => item.GetString("name") == "The Last Wish");
         Assert.Equal("Drug", reset.GetString("type"));
-        Assert.Equal(1, reset.GetDouble("price"));
+        Assert.Equal(10000000, reset.GetDouble("price"));
         Assert.Equal("You had everything, yet you lost the meaning of everything. Give up your divinity and begin again.", reset.GetString("desc"));
         Assert.True(File.Exists(Path.Combine(ModDir.FullName, "image", "food", "The Last Wish.png")));
     }
