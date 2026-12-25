@@ -193,4 +193,14 @@ src/VPet.Plugin.GoldenBoost/
 tests/VPet.Plugin.GoldenBoost.Tests/
 tools/PackageVerifier/
 tools/make_icon.py
+LICENSE
+NOTICE
 ```
+
+## License
+
+Copyright 2026 Akira
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for the full text.
+
+This is an unofficial mod for [VPet-Simulator](https://github.com/LorisYounger/VPet), which is also licensed under Apache 2.0.
