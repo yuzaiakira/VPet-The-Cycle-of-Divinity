@@ -80,7 +80,8 @@ public class ModContentTests
         Assert.Contains(lps, line => line.Name == "If Only I Bought It" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Imagine buying this in 2011. You wouldn't be working today." && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Golden Stamina" && !string.IsNullOrWhiteSpace(line.Info));
-        Assert.Contains(lps, line => line.Name == "Golden Hunger" && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "Godlike Burger" && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "One bite, and hunger becomes a distant memory. Even the gods couldn't finish this burger." && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Golden Mood" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Golden Thirst" && !string.IsNullOrWhiteSpace(line.Info));
     }
@@ -93,7 +94,9 @@ public class ModContentTests
         Assert.Equal(4, foods.Length);
 
         AssertFill(foods, "Golden Stamina", "Functional", "Strength", "drink");
-        AssertFill(foods, "Golden Hunger", "Meal", "StrengthFood", "eat");
+        AssertFill(foods, "Godlike Burger", "Meal", "StrengthFood", "eat");
+        ILine burger = Assert.Single(foods, item => item.GetString("name") == "Godlike Burger");
+        Assert.Equal("One bite, and hunger becomes a distant memory. Even the gods couldn't finish this burger.", burger.GetString("desc"));
         AssertFill(foods, "Golden Mood", "Snack", "Feeling", "eat");
         AssertFill(foods, "Golden Thirst", "Drink", "StrengthDrink", "drink");
     }

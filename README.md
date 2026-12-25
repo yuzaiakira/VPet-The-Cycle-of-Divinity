@@ -25,7 +25,7 @@ A data mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) tha
 
 **Refill items**
 - **Golden Stamina** is a Functional item and fills stamina.
-- **Golden Hunger** is a Meal and fills hunger.
+- **Godlike Burger** is a Meal and fills hunger. Description: *One bite, and hunger becomes a distant memory. Even the gods couldn't finish this burger.*
 - **Golden Mood** is a Snack and fills mood.
 - **Golden Thirst** is a Drink and fills thirst.
 - Each costs **$1**. The restored amount is high enough to fill the bar, and the game clamps the stat to its maximum.
@@ -102,7 +102,7 @@ mod/
   food/fill.lps
   image/food/If Only I Bought It.png
   image/food/Golden Stamina.png
-  image/food/Golden Hunger.png
+  image/food/Godlike Burger.png
   image/food/Golden Mood.png
   image/food/Golden Thirst.png
   lang/en.lps, zh-Hans.lps, zh-Hant.lps

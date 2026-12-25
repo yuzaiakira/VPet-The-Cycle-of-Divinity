@@ -52,7 +52,7 @@ foreach (FileInfo lang in new DirectoryInfo(Path.Combine(modDir.FullName, "lang"
     Check(lps.Any(line => line.Name == "programing learning" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates programing learning");
     Check(lps.Any(line => line.Name == "If Only I Bought It" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates If Only I Bought It");
     Check(lps.Any(line => line.Name == "Imagine buying this in 2011. You wouldn't be working today." && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates the gift description");
-    foreach (string key in new[] { "Golden Stamina", "Golden Hunger", "Golden Mood", "Golden Thirst", "Fills stamina.", "Fills hunger.", "Fills mood.", "Fills thirst." })
+    foreach (string key in new[] { "Golden Stamina", "Godlike Burger", "Golden Mood", "Golden Thirst", "Fills stamina.", "One bite, and hunger becomes a distant memory. Even the gods couldn't finish this burger.", "Fills mood.", "Fills thirst." })
         Check(lps.Any(line => line.Name == key && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates {key}");
 }
 
@@ -91,7 +91,7 @@ if (fillFile.Exists)
     (string Name, string Type, string Stat, string Graph)[] expected =
     [
         ("Golden Stamina", "Functional", "Strength", "drink"),
-        ("Golden Hunger", "Meal", "StrengthFood", "eat"),
+        ("Godlike Burger", "Meal", "StrengthFood", "eat"),
         ("Golden Mood", "Snack", "Feeling", "eat"),
         ("Golden Thirst", "Drink", "StrengthDrink", "drink"),
     ];
