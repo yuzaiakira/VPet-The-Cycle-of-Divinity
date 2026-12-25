@@ -26,7 +26,7 @@ A data mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) tha
 **Refill items**
 - **Infinite Energy** is a Functional item and fills stamina. Description: *One sip, unlimited energy. Sleep is now an optional feature.*
 - **Godlike Burger** is a Meal and fills hunger. Description: *One bite, and hunger becomes a distant memory. Even the gods couldn't finish this burger.*
-- **Golden Mood** is a Snack and fills mood.
+- **Happiness Overload** is a Snack and fills mood. Description: *Instant happiness in a single bite. Sadness has been permanently uninstalled.*
 - **Golden Thirst** is a Drink and fills thirst.
 - Each costs **$1**. The restored amount is high enough to fill the bar, and the game clamps the stat to its maximum.
 
@@ -103,7 +103,7 @@ mod/
   image/food/If Only I Bought It.png
   image/food/Infinite Energy.png
   image/food/Godlike Burger.png
-  image/food/Golden Mood.png
+  image/food/Happiness Overload.png
   image/food/Golden Thirst.png
   lang/en.lps, zh-Hans.lps, zh-Hant.lps
 tests/VPet.Plugin.GoldenBoost.Tests/
