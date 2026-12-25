@@ -6,7 +6,7 @@ A data mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) tha
 - Uses the **Livestreaming** animation (`Graph#worktwo`).
 - Duration, finish bonus, and panel layout still match **Copywriting**.
 - `MoneyBase` is **22.9**, the highest base pay the game allows for a level-10 Work with finish bonus 0.1.
-- Hunger cost is **10.5** so automatic balancing keeps that cap instead of rewriting the job down.
+- Hunger cost is **10.46**, the lowest cost that still lets automatic balancing keep `MoneyBase` at 22.9. Thirst and mood costs are 0.
 - As the pet levels up, the game's work multiplier rises: `level / 20`. At level 40 the job can run at x2, at level 60 at x3, and so on.
 
 This mod no longer grants XP or money from a menu. The previous claim plugin was removed. Jobs are loaded through the game's normal pet/work LPS format.

@@ -68,7 +68,7 @@ if (petFile.Exists)
         Check(work.GetInt("LevelLimit") >= 10, $"LevelLimit is at least 10 ({work.GetInt("LevelLimit")})");
         Check(string.Equals(work.GetString("Graph"), "worktwo", StringComparison.OrdinalIgnoreCase), "animation graph is worktwo (Livestreaming)");
         Check(work.GetDouble("MoneyBase") == 22.9, $"MoneyBase is the level-10 cap 22.9 ({work.GetDouble("MoneyBase")})");
-        Check(work.GetDouble("StrengthFood") == 10.5 && work.GetDouble("StrengthDrink") == 0 && work.GetDouble("Feeling") == 0 && work.GetInt("Time") == 60 && work.GetDouble("FinishBonus") == 0.1,
+        Check(work.GetDouble("StrengthFood") == 10.46 && work.GetDouble("StrengthDrink") == 0 && work.GetDouble("Feeling") == 0 && work.GetInt("Time") == 60 && work.GetDouble("FinishBonus") == 0.1,
             "costs keep the level-10 MoneyBase at the legal cap");
     }
 }
