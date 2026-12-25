@@ -1,4 +1,4 @@
-# VPet Golden Boost
+# The Cycle of Divinity
 
 A mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that adds the **Architect of Worlds** job, the gift **Fruit of Knowledge**, $1 refill items, and **The Last Wish**, which returns the pet to level 1.
 
@@ -55,10 +55,10 @@ Outputs:
 
 1. Close VPet.
 2. Run `./build.sh --install`, or copy `dist/1200_GoldenBoost` into `<VPet install>/mod/`.
-3. Start VPet and enable **VPet Golden Boost** in **System → Settings → MOD Management**.
+3. Start VPet and enable **The Cycle of Divinity** in **System → Settings → MOD Management**.
 4. Restart VPet if asked.
 
-The Last Wish needs the code plugin. When VPet asks, enable the code plugin for **VPet Golden Boost**.
+The Last Wish needs the code plugin. When VPet asks, enable the code plugin for **The Cycle of Divinity**.
 
 ## Using
 
@@ -66,7 +66,7 @@ Open the work menu and choose **Architect of Worlds**. It needs level 900 and pl
 
 Buy **Fruit of Knowledge** from the Gift tab. It costs $1. Turn off automatic price calculation first, otherwise the shop price is rewritten.
 
-Buy **The Last Wish** from the Drug tab and use it. It costs **$10,000,000**. Description: *You had everything, yet you lost the meaning of everything. Give up your divinity and begin again.* The pet returns to level 1, level prestige is cleared, and XP returns to 0. This works from any level. The item is a Drug so automatic buying will not use it. The game must be allowed to load the Golden Boost code plugin, otherwise the item is consumed and the level stays unchanged.
+Buy **The Last Wish** from the Drug tab and use it. It costs **$10,000,000**. Description: *You had everything, yet you lost the meaning of everything. Give up your divinity and begin again.* The pet returns to level 1, level prestige is cleared, and XP returns to 0. This works from any level. The item is a Drug so automatic buying will not use it. The game must be allowed to load the code plugin, otherwise the item is consumed and the level stays unchanged.
 
 Work pay is settled by the game: each logic tick adds `TimePass × MoneyBase × efficiency`, then a finish bonus is added when the job completes.
 

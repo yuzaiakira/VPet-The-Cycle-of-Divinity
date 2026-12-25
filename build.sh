@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Package and (optionally) install VPet Golden Boost.
+# Package and (optionally) install The Cycle of Divinity.
 #
 #   ./build.sh                  test, package and verify (dist/)
 #   ./build.sh --install        ...then copy the mod into "$VPET_GAME_DIR/mod"
@@ -59,7 +59,7 @@ fi
 command -v dotnet >/dev/null || { echo "dotnet SDK 8.0 or newer is required." >&2; exit 1; }
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 
-echo "==> VPet Golden Boost (ver $VERSION)"
+echo "==> The Cycle of Divinity (ver $VERSION)"
 
 if (( ! SKIP_TESTS )); then
   echo "==> Running unit tests"

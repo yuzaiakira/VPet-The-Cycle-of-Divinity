@@ -26,6 +26,7 @@ public class ModContentTests
         Assert.Contains("image", metadata.ContentTags);
         Assert.DoesNotContain("plugin", metadata.ContentTags);
         Assert.Contains(metadata.PreTranslations, t => t.Culture == "en");
+        Assert.Contains("The Cycle of Divinity", File.ReadAllText(Path.Combine(ModDir.FullName, "info.lps")));
     }
 
     [Fact]
