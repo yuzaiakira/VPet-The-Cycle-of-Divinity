@@ -1,7 +1,7 @@
-vupmod#GoldenBoost:|author#akira:|gamever#11085:|ver#10201:|
+vupmod#GoldenBoost:|author#akira:|gamever#11085:|ver#10300:|
 intro#GoldenBoost_Intro:|
 authorid#0:|
 itemid#0:|
-lang#en:|GoldenBoost#VPet Golden Boost:|GoldenBoost_Intro#Adds the Trader job. Unlocks at level 10, uses the Livestreaming animation, and pays the highest MoneyBase the game allows at that level. Higher pet levels unlock a higher work multiplier.:|
-lang#zh-Hans:|GoldenBoost#VPet 黄金加速:|GoldenBoost_Intro#新增 Trader 工作。达到 10 级后解锁，使用直播动画，并按该等级允许的最高 MoneyBase 结算。桌宠等级提高后可使用更高的工作倍率。:|
-lang#zh-Hant:|GoldenBoost#VPet 黃金加速:|GoldenBoost_Intro#新增 Trader 工作。達到 10 級後解鎖，使用直播動畫，並按該等級允許的最高 MoneyBase 結算。桌寵等級提高後可使用更高的工作倍率。:|
+lang#en:|GoldenBoost#VPet Golden Boost:|GoldenBoost_Intro#Adds Trader and programing learning. Both unlock at level 10. programing learning uses the Bug fixing animation and grants the highest Study XP the game allows at that level.:|
+lang#zh-Hans:|GoldenBoost#VPet 黄金加速:|GoldenBoost_Intro#新增 Trader 和 programing learning。两者都在 10 级解锁。programing learning 使用删错误动画，并给予该等级学习允许的最高经验。:|
+lang#zh-Hant:|GoldenBoost#VPet 黃金加速:|GoldenBoost_Intro#新增 Trader 和 programing learning。兩者都在 10 級解鎖。programing learning 使用刪錯誤動畫，並給予該等級學習允許的最高經驗。:|
