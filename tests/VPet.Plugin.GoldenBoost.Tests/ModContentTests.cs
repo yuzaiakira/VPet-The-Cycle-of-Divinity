@@ -37,9 +37,8 @@ public class ModContentTests
         Assert.Equal("vup", pet.Info);
 
         ILine[] works = lps.FindAllLine("work");
-        Assert.Equal(2, works.Length);
-
-        ILine architect = Assert.Single(works, work => work.GetString("Name") == "Architect of Worlds");
+        ILine architect = Assert.Single(works);
+        Assert.Equal("Architect of Worlds", architect.GetString("Name"));
         Assert.Equal("Work", architect.GetString("Type"));
         Assert.Equal(1090.9, architect.GetDouble("MoneyBase"));
         Assert.Equal("calligraphy", architect.GetString("Graph"));
@@ -49,25 +48,6 @@ public class ModContentTests
         Assert.Equal(0, architect.GetDouble("Feeling"));
         Assert.Equal(60, architect.GetInt("Time"));
         Assert.Equal(0.1, architect.GetDouble("FinishBonus"));
-
-        ILine learning = Assert.Single(works, work => work.GetString("Name") == "programing learning");
-        Assert.Equal("Study", learning.GetString("Type"));
-        Assert.Equal(252, learning.GetDouble("MoneyBase"));
-        Assert.Equal("removeobject", learning.GetString("Graph"));
-        Assert.Equal(10, learning.GetInt("LevelLimit"));
-        Assert.Equal(10.9, learning.GetDouble("StrengthFood"));
-        Assert.Equal(0, learning.GetDouble("StrengthDrink"));
-        Assert.Equal(0, learning.GetDouble("Feeling"));
-        Assert.Equal(60, learning.GetInt("Time"));
-        Assert.Equal(0, learning.GetDouble("FinishBonus"));
-        Assert.Equal("000000", learning.GetString("BorderBrush"));
-        Assert.Equal("413d39", learning.GetString("Background"));
-        Assert.Equal("322e2b", learning.GetString("ButtonBackground"));
-        Assert.Equal("FFFFFF", learning.GetString("ButtonForeground"));
-        Assert.Equal("ccbdad", learning.GetString("Foreground"));
-        Assert.Equal(113, learning.GetDouble("Left"));
-        Assert.Equal(315, learning.GetDouble("Top"));
-        Assert.Equal(280, learning.GetDouble("Width"));
     }
 
     [Theory]
@@ -76,7 +56,6 @@ public class ModContentTests
     {
         var lps = new LPS_D(File.ReadAllText(Path.Combine(ModDir.FullName, "lang", culture + ".lps")));
         Assert.Contains(lps, line => line.Name == "Architect of Worlds" && !string.IsNullOrWhiteSpace(line.Info));
-        Assert.Contains(lps, line => line.Name == "programing learning" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Fruit of Knowledge" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "A sacred fruit gifted by the Creator. A single bite grants the wisdom of a thousand lifetimes, but every blessing comes with a price." && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Infinite Energy" && !string.IsNullOrWhiteSpace(line.Info));

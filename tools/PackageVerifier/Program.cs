@@ -52,7 +52,6 @@ foreach (FileInfo lang in new DirectoryInfo(Path.Combine(modDir.FullName, "lang"
 {
     var lps = new LPS_D(File.ReadAllText(lang.FullName));
     Check(lps.Any(line => line.Name == "Architect of Worlds" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates Architect of Worlds");
-    Check(lps.Any(line => line.Name == "programing learning" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates programing learning");
     Check(lps.Any(line => line.Name == "Fruit of Knowledge" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates Fruit of Knowledge");
     Check(lps.Any(line => line.Name == "A sacred fruit gifted by the Creator. A single bite grants the wisdom of a thousand lifetimes, but every blessing comes with a price." && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates the gift description");
     foreach (string key in new[] { "Infinite Energy", "Godlike Burger", "Happiness Overload", "Ocean in a Bottle", "The Last Wish", "One sip, unlimited energy. Sleep is now an optional feature.", "One bite, and hunger becomes a distant memory. Even the gods couldn't finish this burger.", "Instant happiness in a single bite. Sadness has been permanently uninstalled.", "An entire ocean in a tiny bottle. Thirst is now a thing of the past.", "You had everything, yet you lost the meaning of everything. Give up your divinity and begin again." })
@@ -137,11 +136,10 @@ if (petFile.Exists)
     ILine? header = pet.First();
     Check(header is not null && header.Name.Equals("pet", StringComparison.OrdinalIgnoreCase) && header.Info == "vup", "pet file targets the default vup pet");
     ILine[] works = pet.FindAllLine("work");
-    Check(works.Length == 2, $"pet file adds Architect of Worlds and programing learning ({works.Length})");
+    Check(works.Length == 1, $"pet file adds Architect of Worlds ({works.Length})");
     ILine? architect = works.FirstOrDefault(work => work.GetString("Name") == "Architect of Worlds");
-    ILine? learning = works.FirstOrDefault(work => work.GetString("Name") == "programing learning");
     Check(architect is not null, "Architect of Worlds work exists");
-    Check(learning is not null, "programing learning study exists");
+    Check(works.All(work => work.GetString("Name") != "programing learning"), "programing learning is not added");
     if (architect is not null)
     {
         Check(architect.GetString("Type") == "Work", "Architect of Worlds is a Work");
@@ -150,15 +148,6 @@ if (petFile.Exists)
         Check(architect.GetDouble("MoneyBase") == 1090.9, $"Architect of Worlds MoneyBase is the level-900 cap 1090.9 ({architect.GetDouble("MoneyBase")})");
         Check(architect.GetDouble("StrengthFood") == 228.67 && architect.GetDouble("StrengthDrink") == 0 && architect.GetDouble("Feeling") == 0 && architect.GetInt("Time") == 60 && architect.GetDouble("FinishBonus") == 0.1,
             "Architect of Worlds costs keep the level-900 MoneyBase at the legal cap");
-    }
-    if (learning is not null)
-    {
-        Check(learning.GetString("Type") == "Study", "programing learning is a Study");
-        Check(learning.GetInt("LevelLimit") >= 10, $"programing learning LevelLimit is at least 10 ({learning.GetInt("LevelLimit")})");
-        Check(string.Equals(learning.GetString("Graph"), "removeobject", StringComparison.OrdinalIgnoreCase), "programing learning uses the Bug fixing animation");
-        Check(learning.GetDouble("MoneyBase") == 252, $"programing learning MoneyBase is the level-10 Study cap 252 ({learning.GetDouble("MoneyBase")})");
-        Check(learning.GetDouble("StrengthFood") == 10.9 && learning.GetDouble("StrengthDrink") == 0 && learning.GetDouble("Feeling") == 0 && learning.GetInt("Time") == 60 && learning.GetDouble("FinishBonus") == 0,
-            "programing learning costs keep the level-10 Study XP at the legal cap");
     }
 }
 
