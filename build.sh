@@ -69,10 +69,12 @@ fi
 echo "==> Assembling $DIST/$MOD_FOLDER"
 STAGE="$DIST/$MOD_FOLDER"
 rm -rf "$DIST"
-mkdir -p "$STAGE/lang" "$STAGE/pet"
+mkdir -p "$STAGE/lang" "$STAGE/pet" "$STAGE/food" "$STAGE/image/food"
 cp "$ROOT/mod/info.lps" "$ROOT/mod/icon.png" "$STAGE/"
 cp "$ROOT/mod/lang/"*.lps "$STAGE/lang/"
 cp "$ROOT/mod/pet/"*.lps "$STAGE/pet/"
+cp "$ROOT/mod/food/"*.lps "$STAGE/food/"
+cp "$ROOT/mod/image/food/"*.png "$STAGE/image/food/"
 
 ZIP="$DIST/VPet-Golden-Boost.zip"
 (cd "$DIST" && zip -qrX "$ZIP" "$MOD_FOLDER")

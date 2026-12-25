@@ -39,7 +39,7 @@ Check(metadata.Name == "GoldenBoost", $"vupmod name is GoldenBoost ({metadata.Na
 Check(metadata.GameVer > 0, $"gamever is set ({metadata.GameVer})");
 if (gameVersion is int installed)
     Check(metadata.GameVer / 1000 == installed / 1000 && metadata.GameVer <= installed, $"gamever {metadata.GameVer} matches installed game {installed}");
-Check(metadata.ContentTags.SetEquals(["pet", "lang"]), "content folders are exactly pet/ and lang/ (" + string.Join(",", metadata.ContentTags) + ")");
+Check(metadata.ContentTags.SetEquals(["food", "image", "lang", "pet"]), "content folders are food/, image/, lang/, and pet/ (" + string.Join(",", metadata.ContentTags) + ")");
 Check(!Directory.Exists(Path.Combine(modDir.FullName, "plugin")), "mod ships no code plugin");
 
 var icon = new FileInfo(Path.Combine(modDir.FullName, "icon.png"));
@@ -50,6 +50,37 @@ foreach (FileInfo lang in new DirectoryInfo(Path.Combine(modDir.FullName, "lang"
     var lps = new LPS_D(File.ReadAllText(lang.FullName));
     Check(lps.Any(line => line.Name == "Trader" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates Trader");
     Check(lps.Any(line => line.Name == "programing learning" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates programing learning");
+    Check(lps.Any(line => line.Name == "If Only I Bought It" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates If Only I Bought It");
+    Check(lps.Any(line => line.Name == "Imagine buying this in 2011. You wouldn't be working today." && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates the gift description");
+}
+
+var foodFile = new FileInfo(Path.Combine(modDir.FullName, "food", "gift.lps"));
+Check(foodFile.Exists, "food/gift.lps exists");
+if (foodFile.Exists)
+{
+    var foods = new LpsDocument(File.ReadAllText(foodFile.FullName));
+    ILine? gift = foods.FindAllLine("food").FirstOrDefault(item => item.GetString("name") == "If Only I Bought It");
+    Check(gift is not null, "gift If Only I Bought It exists");
+    if (gift is not null)
+    {
+        Check(string.Equals(gift.GetString("type"), "Gift", StringComparison.OrdinalIgnoreCase), "If Only I Bought It is a Gift");
+        Check(gift.GetDouble("price") == 1, $"If Only I Bought It price is 1 ({gift.GetDouble("price")})");
+        Check(gift.GetInt("Exp") == 104, $"If Only I Bought It Exp is the $1 cap 104 ({gift.GetInt("Exp")})");
+        Check(gift.GetString("desc") == "Imagine buying this in 2011. You wouldn't be working today.", "gift description matches the requested text");
+        Check(string.Equals(gift.GetString("graph"), "gift", StringComparison.OrdinalIgnoreCase), "gift animation graph is gift");
+        double realPrice = ((gift.GetInt("Exp") / 3) + gift.GetDouble("Strength") / 5.0 + gift.GetDouble("StrengthDrink") / 3.0 + gift.GetDouble("StrengthFood") / 2.0 + gift.GetDouble("Feeling") / 6.0) / 3.0
+            + gift.GetDouble("Health") + gift.GetDouble("Likability") * 10.0;
+        Check(gift.GetDouble("price") >= (realPrice - 10.0) * 0.7, $"gift price stays legal (real price {realPrice:0.###})");
+        Check(gift.GetDouble("Strength") > 0 && gift.GetDouble("StrengthFood") > 0 && gift.GetDouble("StrengthDrink") > 0 && gift.GetDouble("Feeling") > 0 && gift.GetDouble("Health") > 0 && gift.GetDouble("Likability") > 0,
+            "gift adds positive strength, hunger, thirst, mood, health, and likability");
+    }
+}
+
+var giftIcon = new FileInfo(Path.Combine(modDir.FullName, "image", "food", "If Only I Bought It.png"));
+Check(giftIcon.Exists, "gift icon image/food/If Only I Bought It.png exists");
+if (giftIcon.Exists)
+{
+    Check(giftIcon.Length > 0 && giftIcon.Length <= 512 * 1024, $"gift icon is present and at most 500 KB ({giftIcon.Length} bytes)");
 }
 
 var petFile = new FileInfo(Path.Combine(modDir.FullName, "pet", "vup.lps"));

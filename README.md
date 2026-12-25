@@ -1,6 +1,6 @@
 # VPet Golden Boost
 
-A data mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that adds the **Trader** job and the **programing learning** study.
+A data mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that adds the **Trader** job, the **programing learning** study, and the gift **If Only I Bought It**.
 
 - Unlocks at **level 10**.
 - Uses the **Livestreaming** animation (`Graph#worktwo`).
@@ -15,15 +15,21 @@ A data mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) tha
 - `MoneyBase` is **252**, the highest Study XP rate the game allows at level 10 with finish bonus 0.
 - Hunger cost is **10.9**, the lowest cost that keeps that XP cap. Thirst and mood costs are 0.
 
-This mod no longer grants XP or money from a menu. The previous claim plugin was removed. Jobs are loaded through the game's normal pet/work LPS format.
+**If Only I Bought It**
+- Gift in the shop's Gift category, price **$1**.
+- `Exp` is **104**, the highest XP a $1 item can give before the game raises the price.
+- Also restores a little strength, hunger, thirst, mood, health, and likability, using the leftover $1 budget.
+- Description: *Imagine buying this in 2011. You wouldn't be working today.*
+
+This mod no longer grants XP or money from a menu. The previous claim plugin was removed. Jobs and gifts are loaded through the game's normal LPS formats.
 
 ## Compatibility
 
 | | |
 |---|---|
 | Built and verified against | VPet-Simulator **1.10.85** (`gamever#11085`) |
-| Mod type | Data only: `pet/` + `lang/`. No DLL |
-| Hosts | Linux multi-platform build and the Windows host both load pet work lines from `pet/*.lps` |
+| Mod type | Data only: `pet/` + `food/` + `image/` + `lang/`. No DLL |
+| Hosts | Linux multi-platform build and the Windows host both load pet work lines from `pet/*.lps` and gifts from `food/*.lps` |
 
 ## Building
 
@@ -53,6 +59,8 @@ No code-plugin permission is required.
 
 Open the work menu and choose **Trader**, or the study menu and choose **programing learning**. The pet must be at least level 10. Trader plays the Livestreaming animation. programing learning plays the Bug fixing animation.
 
+Buy **If Only I Bought It** from the Gift tab. It costs $1.
+
 Work pay is settled by the game: each logic tick adds `TimePass × MoneyBase × efficiency`, then a finish bonus is added when the job completes.
 
 ## Game balance
@@ -64,6 +72,8 @@ The official cap for a level-10 Work with finish bonus 0.1 is:
 Trader uses `MoneyBase#22.9` and a hunger cost high enough that `FixOverLoad()` keeps that cap.
 
 For Study, the same formula is multiplied by 10. At level 10 with finish bonus 0, the Study cap is **252**. programing learning uses that value. Both activities stay inside the game's overload check.
+
+A $1 gift is legal only while its recommended price stays at or below `10 + 1 / 0.7`. With no other stats, that allows **104** XP. A higher XP value makes the game raise the shop price. The gift uses 104 XP and spends the remaining budget on positive stats.
 
 ## Uninstalling
 
@@ -79,6 +89,8 @@ mod/
   info.lps
   icon.png
   pet/vup.lps
+  food/gift.lps
+  image/food/If Only I Bought It.png
   lang/en.lps, zh-Hans.lps, zh-Hant.lps
 tests/VPet.Plugin.GoldenBoost.Tests/
 tools/PackageVerifier/

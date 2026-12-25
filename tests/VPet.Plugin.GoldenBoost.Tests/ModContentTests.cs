@@ -22,6 +22,8 @@ public class ModContentTests
         Assert.Equal(11085, metadata.GameVer);
         Assert.Contains("pet", metadata.ContentTags);
         Assert.Contains("lang", metadata.ContentTags);
+        Assert.Contains("food", metadata.ContentTags);
+        Assert.Contains("image", metadata.ContentTags);
         Assert.DoesNotContain("plugin", metadata.ContentTags);
         Assert.Contains(metadata.PreTranslations, t => t.Culture == "en");
     }
@@ -75,6 +77,39 @@ public class ModContentTests
         var lps = new LPS_D(File.ReadAllText(Path.Combine(ModDir.FullName, "lang", culture + ".lps")));
         Assert.Contains(lps, line => line.Name == "Trader" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "programing learning" && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "If Only I Bought It" && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "Imagine buying this in 2011. You wouldn't be working today." && !string.IsNullOrWhiteSpace(line.Info));
+    }
+
+    [Fact]
+    public void GiftFile_AddsIfOnlyIBoughtItAtTheLegalOneDollarCap()
+    {
+        var lps = new LpsDocument(File.ReadAllText(Path.Combine(ModDir.FullName, "food", "gift.lps")));
+        ILine gift = Assert.Single(lps.FindAllLine("food"), item => item.GetString("name") == "If Only I Bought It");
+
+        Assert.Equal("Gift", gift.GetString("type"));
+        Assert.Equal(1, gift.GetDouble("price"));
+        Assert.Equal(104, gift.GetInt("Exp"));
+        Assert.Equal("gift", gift.GetString("graph"));
+        Assert.Equal("Imagine buying this in 2011. You wouldn't be working today.", gift.GetString("desc"));
+        Assert.True(gift.GetDouble("Strength") > 0);
+        Assert.True(gift.GetDouble("StrengthFood") > 0);
+        Assert.True(gift.GetDouble("StrengthDrink") > 0);
+        Assert.True(gift.GetDouble("Feeling") > 0);
+        Assert.True(gift.GetDouble("Health") > 0);
+        Assert.True(gift.GetDouble("Likability") > 0);
+
+        double realPrice = ((gift.GetInt("Exp") / 3)
+            + gift.GetDouble("Strength") / 5.0
+            + gift.GetDouble("StrengthDrink") / 3.0
+            + gift.GetDouble("StrengthFood") / 2.0
+            + gift.GetDouble("Feeling") / 6.0) / 3.0
+            + gift.GetDouble("Health")
+            + gift.GetDouble("Likability") * 10.0;
+        Assert.True(gift.GetDouble("price") >= (realPrice - 10.0) * 0.7);
+
+        string icon = Path.Combine(ModDir.FullName, "image", "food", "If Only I Bought It.png");
+        Assert.True(File.Exists(icon));
     }
 
     private static DirectoryInfo FindModDir()
