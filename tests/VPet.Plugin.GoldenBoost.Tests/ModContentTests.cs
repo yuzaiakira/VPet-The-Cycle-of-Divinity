@@ -85,7 +85,8 @@ public class ModContentTests
         Assert.Contains(lps, line => line.Name == "One bite, and hunger becomes a distant memory. Even the gods couldn't finish this burger." && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Happiness Overload" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Instant happiness in a single bite. Sadness has been permanently uninstalled." && !string.IsNullOrWhiteSpace(line.Info));
-        Assert.Contains(lps, line => line.Name == "Golden Thirst" && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "Ocean in a Bottle" && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "An entire ocean in a tiny bottle. Thirst is now a thing of the past." && !string.IsNullOrWhiteSpace(line.Info));
     }
 
     [Fact]
@@ -104,7 +105,9 @@ public class ModContentTests
         AssertFill(foods, "Happiness Overload", "Snack", "Feeling", "eat");
         ILine mood = Assert.Single(foods, item => item.GetString("name") == "Happiness Overload");
         Assert.Equal("Instant happiness in a single bite. Sadness has been permanently uninstalled.", mood.GetString("desc"));
-        AssertFill(foods, "Golden Thirst", "Drink", "StrengthDrink", "drink");
+        AssertFill(foods, "Ocean in a Bottle", "Drink", "StrengthDrink", "drink");
+        ILine thirst = Assert.Single(foods, item => item.GetString("name") == "Ocean in a Bottle");
+        Assert.Equal("An entire ocean in a tiny bottle. Thirst is now a thing of the past.", thirst.GetString("desc"));
     }
 
     private static void AssertFill(ILine[] foods, string name, string type, string stat, string graph)
