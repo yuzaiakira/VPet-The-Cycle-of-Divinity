@@ -1,6 +1,6 @@
 # VPet Golden Boost
 
-A data mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that adds the **Trader** job, the **programing learning** study, the gift **If Only I Bought It**, and $1 refill items for stamina, hunger, mood, and thirst.
+A mod for [VPet-Simulator](https://store.steampowered.com/app/1920960/) that adds the **Trader** job, the **programing learning** study, the gift **If Only I Bought It**, $1 refill items, and **The Last Wish**, which returns the pet to level 1.
 
 - Unlocks at **level 10**.
 - Uses the **Livestreaming** animation (`Graph#worktwo`).
@@ -37,7 +37,7 @@ This mod no longer grants XP or money from a menu. The previous claim plugin was
 | | |
 |---|---|
 | Built and verified against | VPet-Simulator **1.10.85** (`gamever#11085`) |
-| Mod type | Data only: `pet/` + `food/` + `image/` + `lang/`. No DLL |
+| Mod type | Data plus a Unified code plugin for the level reset |
 | Hosts | Linux multi-platform build and the Windows host both load pet work lines from `pet/*.lps` and gifts from `food/*.lps` |
 
 ## Building
@@ -62,13 +62,15 @@ Outputs:
 3. Start VPet and enable **VPet Golden Boost** in **System → Settings → MOD Management**.
 4. Restart VPet if asked.
 
-No code-plugin permission is required.
+The Last Wish needs the code plugin. When VPet asks, enable the code plugin for **VPet Golden Boost**.
 
 ## Using
 
 Open the work menu and choose **Trader**, or the study menu and choose **programing learning**. The pet must be at least level 10. Trader plays the Livestreaming animation. programing learning plays the Bug fixing animation.
 
 Buy **If Only I Bought It** from the Gift tab. It costs $1. Turn off automatic price calculation first, otherwise the shop price is rewritten.
+
+Buy **The Last Wish** from the Drug tab and use it. Description: *You had everything, yet you lost the meaning of everything. Give up your divinity and begin again.* The pet returns to level 1, level prestige is cleared, and XP returns to 0. This works from any level. The item is a Drug so automatic buying will not use it. The game must be allowed to load the Golden Boost code plugin, otherwise the item is consumed and the level stays unchanged.
 
 Work pay is settled by the game: each logic tick adds `TimePass × MoneyBase × efficiency`, then a finish bonus is added when the job completes.
 
@@ -100,12 +102,16 @@ mod/
   pet/vup.lps
   food/gift.lps
   food/fill.lps
+  food/reset.lps
   image/food/If Only I Bought It.png
+  image/food/The Last Wish.png
   image/food/Infinite Energy.png
   image/food/Godlike Burger.png
   image/food/Happiness Overload.png
   image/food/Ocean in a Bottle.png
   lang/en.lps, zh-Hans.lps, zh-Hant.lps
+  plugin/VPet.Plugin.GoldenBoost.dll
+src/VPet.Plugin.GoldenBoost/
 tests/VPet.Plugin.GoldenBoost.Tests/
 tools/PackageVerifier/
 tools/make_icon.py

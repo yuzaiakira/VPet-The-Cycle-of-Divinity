@@ -66,15 +66,20 @@ if (( ! SKIP_TESTS )); then
   dotnet test "$TESTS" -c "$CONFIG" --nologo -v quiet
 fi
 
+PLUGIN="$ROOT/src/VPet.Plugin.GoldenBoost/VPet.Plugin.GoldenBoost.csproj"
+echo "==> Building code plugin"
+dotnet build "$PLUGIN" -c "$CONFIG" --nologo -v quiet
+
 echo "==> Assembling $DIST/$MOD_FOLDER"
 STAGE="$DIST/$MOD_FOLDER"
 rm -rf "$DIST"
-mkdir -p "$STAGE/lang" "$STAGE/pet" "$STAGE/food" "$STAGE/image/food"
+mkdir -p "$STAGE/lang" "$STAGE/pet" "$STAGE/food" "$STAGE/image/food" "$STAGE/plugin"
 cp "$ROOT/mod/info.lps" "$ROOT/mod/icon.png" "$STAGE/"
 cp "$ROOT/mod/lang/"*.lps "$STAGE/lang/"
 cp "$ROOT/mod/pet/"*.lps "$STAGE/pet/"
 cp "$ROOT/mod/food/"*.lps "$STAGE/food/"
 cp "$ROOT/mod/image/food/"*.png "$STAGE/image/food/"
+cp "$ROOT/src/VPet.Plugin.GoldenBoost/bin/$CONFIG/VPet.Plugin.GoldenBoost.dll" "$STAGE/plugin/"
 
 ZIP="$DIST/VPet-Golden-Boost.zip"
 (cd "$DIST" && zip -qrX "$ZIP" "$MOD_FOLDER")

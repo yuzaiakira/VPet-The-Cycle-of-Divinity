@@ -87,6 +87,8 @@ public class ModContentTests
         Assert.Contains(lps, line => line.Name == "Instant happiness in a single bite. Sadness has been permanently uninstalled." && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "Ocean in a Bottle" && !string.IsNullOrWhiteSpace(line.Info));
         Assert.Contains(lps, line => line.Name == "An entire ocean in a tiny bottle. Thirst is now a thing of the past." && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "The Last Wish" && !string.IsNullOrWhiteSpace(line.Info));
+        Assert.Contains(lps, line => line.Name == "You had everything, yet you lost the meaning of everything. Give up your divinity and begin again." && !string.IsNullOrWhiteSpace(line.Info));
     }
 
     [Fact]
@@ -108,6 +110,17 @@ public class ModContentTests
         AssertFill(foods, "Ocean in a Bottle", "Drink", "StrengthDrink", "drink");
         ILine thirst = Assert.Single(foods, item => item.GetString("name") == "Ocean in a Bottle");
         Assert.Equal("An entire ocean in a tiny bottle. Thirst is now a thing of the past.", thirst.GetString("desc"));
+    }
+
+    [Fact]
+    public void ResetFile_AddsTheLastWishAsADrug()
+    {
+        var lps = new LpsDocument(File.ReadAllText(Path.Combine(ModDir.FullName, "food", "reset.lps")));
+        ILine reset = Assert.Single(lps.FindAllLine("food"), item => item.GetString("name") == "The Last Wish");
+        Assert.Equal("Drug", reset.GetString("type"));
+        Assert.Equal(1, reset.GetDouble("price"));
+        Assert.Equal("You had everything, yet you lost the meaning of everything. Give up your divinity and begin again.", reset.GetString("desc"));
+        Assert.True(File.Exists(Path.Combine(ModDir.FullName, "image", "food", "The Last Wish.png")));
     }
 
     private static void AssertFill(ILine[] foods, string name, string type, string stat, string graph)

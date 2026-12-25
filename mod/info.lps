@@ -1,7 +1,7 @@
-vupmod#GoldenBoost:|author#akira:|gamever#11085:|ver#11000:|
+vupmod#GoldenBoost:|author#akira:|gamever#11085:|ver#11300:|
 intro#GoldenBoost_Intro:|
 authorid#0:|
 itemid#0:|
-lang#en:|GoldenBoost#VPet Golden Boost:|GoldenBoost_Intro#Adds Trader, programing learning, the gift If Only I Bought It, and $1 refill items for stamina, hunger, mood, and thirst. Turn off Automatically calculate reasonable price, or the game raises the overpowered item prices.:|
-lang#zh-Hans:|GoldenBoost#VPet 黄金加速:|GoldenBoost_Intro#新增 Trader、programing learning、礼物 If Only I Bought It，以及售价 1 美元的体力、饱食、心情和口渴补充物品。请关闭自动计算合理价格，否则游戏会提高这些超模物品的价格。:|
-lang#zh-Hant:|GoldenBoost#VPet 黃金加速:|GoldenBoost_Intro#新增 Trader、programing learning、禮物 If Only I Bought It，以及售價 1 美元的體力、飽食、心情和口渴補充物品。請關閉自動計算合理價格，否則遊戲會提高這些超模物品的價格。:|
+lang#en:|GoldenBoost#VPet Golden Boost:|GoldenBoost_Intro#Adds Trader, programing learning, refill items, and The Last Wish, which returns the pet to level 1 when used. The code plugin must be allowed, and Automatically calculate reasonable price should stay off.:|
+lang#zh-Hans:|GoldenBoost#VPet 黄金加速:|GoldenBoost_Intro#新增 Trader、programing learning、补充物品，以及使用后让桌宠回到 1 级的 The Last Wish。需要允许代码插件，并保持关闭自动计算合理价格。:|
+lang#zh-Hant:|GoldenBoost#VPet 黃金加速:|GoldenBoost_Intro#新增 Trader、programing learning、補充物品，以及使用後讓桌寵回到 1 級的 The Last Wish。需要允許程式碼插件，並保持關閉自動計算合理價格。:|

@@ -39,8 +39,11 @@ Check(metadata.Name == "GoldenBoost", $"vupmod name is GoldenBoost ({metadata.Na
 Check(metadata.GameVer > 0, $"gamever is set ({metadata.GameVer})");
 if (gameVersion is int installed)
     Check(metadata.GameVer / 1000 == installed / 1000 && metadata.GameVer <= installed, $"gamever {metadata.GameVer} matches installed game {installed}");
-Check(metadata.ContentTags.SetEquals(["food", "image", "lang", "pet"]), "content folders are food/, image/, lang/, and pet/ (" + string.Join(",", metadata.ContentTags) + ")");
-Check(!Directory.Exists(Path.Combine(modDir.FullName, "plugin")), "mod ships no code plugin");
+Check(metadata.ContentTags.SetEquals(["food", "image", "lang", "pet", "plugin"]), "content folders are food/, image/, lang/, pet/, and plugin/ (" + string.Join(",", metadata.ContentTags) + ")");
+var pluginDll = Path.Combine(modDir.FullName, "plugin", "VPet.Plugin.GoldenBoost.dll");
+Check(File.Exists(pluginDll), "plugin/VPet.Plugin.GoldenBoost.dll exists");
+if (File.Exists(pluginDll))
+    Check(PluginClassifier.Classify(pluginDll) == PluginKind.Unified, "plugin is a cross-platform Unified DLL");
 
 var icon = new FileInfo(Path.Combine(modDir.FullName, "icon.png"));
 Check(icon.Exists && icon.Length <= 512 * 1024, $"icon.png exists and is at most 500 KB ({(icon.Exists ? icon.Length : 0)} bytes)");
@@ -52,7 +55,7 @@ foreach (FileInfo lang in new DirectoryInfo(Path.Combine(modDir.FullName, "lang"
     Check(lps.Any(line => line.Name == "programing learning" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates programing learning");
     Check(lps.Any(line => line.Name == "If Only I Bought It" && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates If Only I Bought It");
     Check(lps.Any(line => line.Name == "Imagine buying this in 2011. You wouldn't be working today." && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates the gift description");
-    foreach (string key in new[] { "Infinite Energy", "Godlike Burger", "Happiness Overload", "Ocean in a Bottle", "One sip, unlimited energy. Sleep is now an optional feature.", "One bite, and hunger becomes a distant memory. Even the gods couldn't finish this burger.", "Instant happiness in a single bite. Sadness has been permanently uninstalled.", "An entire ocean in a tiny bottle. Thirst is now a thing of the past." })
+    foreach (string key in new[] { "Infinite Energy", "Godlike Burger", "Happiness Overload", "Ocean in a Bottle", "The Last Wish", "One sip, unlimited energy. Sleep is now an optional feature.", "One bite, and hunger becomes a distant memory. Even the gods couldn't finish this burger.", "Instant happiness in a single bite. Sadness has been permanently uninstalled.", "An entire ocean in a tiny bottle. Thirst is now a thing of the past.", "You had everything, yet you lost the meaning of everything. Give up your divinity and begin again." })
         Check(lps.Any(line => line.Name == key && !string.IsNullOrWhiteSpace(line.Info)), $"lang/{lang.Name} translates {key}");
 }
 
@@ -109,6 +112,22 @@ if (fillFile.Exists)
         Check(fillIcon.Exists && fillIcon.Length > 0 && fillIcon.Length <= 512 * 1024, $"{item.Name} icon exists and is at most 500 KB");
     }
 }
+
+var resetFile = new FileInfo(Path.Combine(modDir.FullName, "food", "reset.lps"));
+Check(resetFile.Exists, "food/reset.lps exists");
+if (resetFile.Exists)
+{
+    ILine? reset = new LpsDocument(File.ReadAllText(resetFile.FullName)).FindAllLine("food").FirstOrDefault(item => item.GetString("name") == "The Last Wish");
+    Check(reset is not null, "The Last Wish exists");
+    if (reset is not null)
+    {
+        Check(string.Equals(reset.GetString("type"), "Drug", StringComparison.OrdinalIgnoreCase), "The Last Wish is a Drug so auto-buy will not use it");
+        Check(reset.GetDouble("price") == 1, $"The Last Wish price is 1 ({reset.GetDouble("price")})");
+        Check(reset.GetString("desc") == "You had everything, yet you lost the meaning of everything. Give up your divinity and begin again.", "The Last Wish description is set");
+    }
+}
+var resetIcon = new FileInfo(Path.Combine(modDir.FullName, "image", "food", "The Last Wish.png"));
+Check(resetIcon.Exists && resetIcon.Length > 0, "The Last Wish icon exists");
 
 var petFile = new FileInfo(Path.Combine(modDir.FullName, "pet", "vup.lps"));
 Check(petFile.Exists, "pet/vup.lps exists");
